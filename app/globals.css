@@ -1,0 +1,65 @@
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/ibm-plex-serif/400.css";
+@import "@fontsource/ibm-plex-serif/400-italic.css";
+@import "@fontsource/ibm-plex-serif/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-grotesk: "Space Grotesk", system-ui, sans-serif;
+  --font-plex-serif: "IBM Plex Serif", Georgia, serif;
+  --font-plex-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  border-color: theme("colors.ink.200");
+}
+
+body {
+  background-color: theme("colors.paper");
+  color: theme("colors.ink.950");
+  font-family: var(--font-grotesk);
+}
+
+/* Visible keyboard focus everywhere — since we deliberately have no hover
+   affordances, focus-visible is the primary way sighted keyboard users
+   and everyone using Tab navigation can tell what's interactive. */
+:focus-visible {
+  outline: 2px solid theme("colors.ink.950");
+  outline-offset: 2px;
+}
+
+/* Respect reduced-motion preferences for the few transitions we do use
+   (panel open/close, toast confirmations) — none are hover-triggered. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes loading {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(150%); }
+  100% { transform: translateX(150%); }
+}
+
+/* Custom scrollbar kept plain/monochrome rather than the browser default accent. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: theme("colors.ink.200");
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}

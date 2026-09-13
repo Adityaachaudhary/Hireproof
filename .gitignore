@@ -1,0 +1,30 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+
+.env
+.env.local
+.env.*.local
+
+*.log
+npm-debug.log*
+
+.DS_Store
+*.pem
+
+.vscode/
+.idea/
+
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# CLI output artifacts
+kits.json
+
+# Proxy
+proxy.ts

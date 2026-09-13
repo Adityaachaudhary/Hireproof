@@ -1,0 +1,20 @@
+[
+  {
+    "id": "case-01-backend",
+    "jd": "Senior Backend Engineer — Platform Team\n\nWe're looking for a Senior Backend Engineer to join our Platform team, building the infrastructure that powers our core product.\n\nRequirements:\n- 5+ years of experience with Ruby on Rails or a similar web framework (required)\n- Strong understanding of PostgreSQL and database performance optimization (required)\n- Experience with distributed systems and microservices architecture (required)\n- Proven track record of mentoring junior engineers (required)\n- Excellent written communication skills, especially for asynchronous collaboration across time zones (required)\n- Experience with Kubernetes and container orchestration (nice to have)\n- Familiarity with GraphQL API design (nice to have)\n- Background in a security or DevSecOps-focused domain (nice to have)\n\nResponsibilities:\n- Design and build scalable backend services\n- Collaborate asynchronously with a fully remote, global team\n- Participate in code reviews and mentor junior team members\n- Contribute to our open source platform",
+    "company_url": "https://about.gitlab.com",
+    "days": 5
+  },
+  {
+    "id": "case-02-frontend",
+    "jd": "Frontend Engineer — Fulfillment Platform\n\nWe are hiring a Frontend Engineer to help build accessible, delightful user interfaces for our platform.\n\nRequirements:\n- 3+ years of experience with Vue.js or React (required)\n- Strong CSS and responsive design skills (required)\n- Experience writing automated frontend tests (required)\n- Comfortable giving and receiving constructive code review feedback (required)\n- Experience with GraphQL or REST API integration (nice to have)\n- Prior experience working in a fully remote, asynchronous team (nice to have)\n- Interest in accessibility (a11y) best practices (nice to have)\n\nResponsibilities:\n- Build and maintain user-facing features\n- Write tests and documentation for your code\n- Collaborate with designers and backend engineers across time zones",
+    "company_url": "https://about.gitlab.com",
+    "days": 7
+  },
+  {
+    "id": "case-03-edge-thin-jd",
+    "jd": "Software Engineer needed. Apply within.",
+    "company_url": "https://about.gitlab.com",
+    "days": 3
+  }
+]
