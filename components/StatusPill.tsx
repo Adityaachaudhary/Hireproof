@@ -23,13 +23,13 @@ export function StatusPill({ status }: { status: Status }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 text-xs font-sans font-medium px-2 py-0.5 rounded-sm border",
+        "inline-flex items-center gap-1.5 text-xs font-sans font-medium px-2 py-0.5 rounded-sm border whitespace-nowrap shrink-0",
         status === "ready" && "bg-ink-950 text-paper border-ink-950",
         status === "failed" && "border-ink-950 text-ink-950 border-dashed",
         !isTerminal && "border-ink-300 text-ink-600"
       )}
     >
-      <span aria-hidden>{GLYPH[status]}</span>
+      <span aria-hidden className={cn(!isTerminal && "animate-pulse")}>{GLYPH[status]}</span>
       {LABEL[status]}
     </span>
   );

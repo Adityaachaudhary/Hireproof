@@ -5,6 +5,7 @@ import { assertFetchableUrl, assertAllowedResponse, MAX_CONTENT_BYTES } from "./
 import { withRetry } from "./retry";
 
 const FETCH_TIMEOUT_MS = 10_000;
+const MAX_REDIRECTS = 5;
 const USER_AGENT = "AIInterviewPrepKit/1.0 (+respects robots.txt; educational assessment bot)";
 
 // One robots.txt fetch per origin per run, not per page.
@@ -53,33 +54,13 @@ export async function fetchPage(rawUrl: string): Promise<CleanedPage> {
     throw new PipelineError("COMPANY_UNREACHABLE", `Disallowed by robots.txt: ${url.toString()}`);
   }
 
-  const res = await withRetry(
-    async () => {
-      const r = await fetch(url.toString(), {
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-        headers: { "User-Agent": USER_AGENT },
-        redirect: "follow",
-      });
-      if (!r.ok) {
-        const err = new Error(`HTTP ${r.status}`);
-        (err as { status?: number }).status = r.status;
-        throw err;
-      }
-      return r;
-    },
-    { maxAttempts: 3 }
-  ).catch((err) => {
-    throw new PipelineError(
-      "COMPANY_UNREACHABLE",
-      `Failed to fetch ${url.toString()}: ${(err as Error).message}`
-    );
-  });
+  const { response: res, finalUrl } = await fetchWithRedirectGuards(url);
 
   assertAllowedResponse(res.headers.get("content-type"), res.headers.get("content-length"));
 
   const buf = await res.arrayBuffer();
   if (buf.byteLength > MAX_CONTENT_BYTES) {
-    throw new PipelineError("COMPANY_UNREACHABLE", `Response exceeded size cap: ${url.toString()}`);
+    throw new PipelineError("COMPANY_UNREACHABLE", `Response exceeded size cap: ${finalUrl.toString()}`);
   }
   const html = new TextDecoder("utf-8").decode(buf);
 
@@ -97,7 +78,7 @@ export async function fetchPage(rawUrl: string): Promise<CleanedPage> {
     const linkText = $(el).text().trim();
     if (!href) return;
     try {
-      const absolute = new URL(href, url.toString()).toString();
+      const absolute = new URL(href, finalUrl.toString()).toString();
       links.push({ href: absolute, text: linkText });
     } catch {
       // relative link we can't resolve — skip silently
@@ -109,7 +90,88 @@ export async function fetchPage(rawUrl: string): Promise<CleanedPage> {
   $("script, style, nav, footer, noscript, svg, iframe").remove();
   const text = $("body").text().replace(/\s+/g, " ").trim().slice(0, 20_000);
 
-  return { url: url.toString(), title, text, links };
+  return { url: finalUrl.toString(), title, text, links };
+}
+
+function isRedirectStatus(status: number): boolean {
+  return status === 301 || status === 302 || status === 303 || status === 307 || status === 308;
+}
+
+async function fetchWithRedirectGuards(initialUrl: URL): Promise<{ response: Response; finalUrl: URL }> {
+  let currentUrl = initialUrl;
+
+  for (let redirectCount = 0; redirectCount <= MAX_REDIRECTS; redirectCount++) {
+    let response: Response;
+    try {
+      response = await withRetry(
+        async () => {
+          const r = await fetch(currentUrl.toString(), {
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+            headers: { "User-Agent": USER_AGENT },
+            redirect: "manual",
+          });
+
+          if (isRedirectStatus(r.status)) return r;
+          if (!r.ok) {
+            const err = new Error(`HTTP ${r.status}`);
+            (err as { status?: number }).status = r.status;
+            throw err;
+          }
+          return r;
+        },
+        { maxAttempts: 3 }
+      );
+    } catch (err) {
+      if (err instanceof PipelineError) throw err;
+      throw new PipelineError(
+        "COMPANY_UNREACHABLE",
+        `Failed to fetch ${currentUrl.toString()}: ${(err as Error).message}`,
+        err
+      );
+    }
+
+    if (!isRedirectStatus(response.status)) {
+      return { response, finalUrl: currentUrl };
+    }
+
+    if (redirectCount === MAX_REDIRECTS) {
+      throw new PipelineError(
+        "COMPANY_UNREACHABLE",
+        `Too many redirects while fetching ${initialUrl.toString()}`
+      );
+    }
+
+    const location = response.headers.get("location");
+    if (!location) {
+      throw new PipelineError(
+        "COMPANY_UNREACHABLE",
+        `Redirect missing Location header: ${currentUrl.toString()}`
+      );
+    }
+
+    let nextUrl: URL;
+    try {
+      nextUrl = new URL(location, currentUrl.toString());
+    } catch {
+      throw new PipelineError(
+        "COMPANY_UNREACHABLE",
+        `Invalid redirect location from ${currentUrl.toString()}: ${location}`
+      );
+    }
+
+    // Re-validate every hop so a public URL cannot bounce through a private/internal target.
+    currentUrl = assertFetchableUrl(nextUrl.toString());
+
+    const robots = await getRobots(currentUrl.origin);
+    if (robots && robots.isDisallowed(currentUrl.toString(), USER_AGENT) === true) {
+      throw new PipelineError("COMPANY_UNREACHABLE", `Disallowed by robots.txt: ${currentUrl.toString()}`);
+    }
+  }
+
+  throw new PipelineError(
+    "COMPANY_UNREACHABLE",
+    `Too many redirects while fetching ${initialUrl.toString()}`
+  );
 }
 
 /** Best-effort fetch that never throws — used by the crawler when scanning candidate links. */

@@ -70,6 +70,27 @@ export function DifficultyDots({ difficulty }: { difficulty: 1 | 2 | 3 }) {
   );
 }
 
+/** Thin monochrome progress meter with a label and percentage. */
+export function Meter({ label, value, className }: { label?: string; value: number; className?: string }) {
+  const pct = Math.max(0, Math.min(100, Math.round(value)));
+  return (
+    <div className={cn("flex items-center gap-2", className)}>
+      {label && <span className="text-[11px] font-mono text-ink-500 shrink-0">{label}</span>}
+      <div
+        className="flex-1 h-1.5 bg-ink-100 rounded-full overflow-hidden min-w-[40px]"
+        role="progressbar"
+        aria-valuenow={pct}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={label}
+      >
+        <div className="h-full bg-ink-950 rounded-full transition-[width] duration-500" style={{ width: `${pct}%` }} />
+      </div>
+      <span className="text-[11px] font-mono text-ink-700 tabular-nums w-9 text-right shrink-0">{pct}%</span>
+    </div>
+  );
+}
+
 export function Divider() {
   return <hr className="border-t border-ink-200" />;
 }

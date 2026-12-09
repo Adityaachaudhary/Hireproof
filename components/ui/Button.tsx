@@ -2,7 +2,7 @@ import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils/cn";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
-type Size = "sm" | "md";
+type Size = "sm" | "md" | "lg";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -10,29 +10,42 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-sans font-medium tracking-tight rounded transition-colors disabled:opacity-40 disabled:pointer-events-none select-none";
+  "inline-flex items-center justify-center gap-2 font-sans font-medium tracking-tight rounded transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none select-none whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink-950 text-paper border border-ink-950 active:bg-ink-800",
-  secondary: "bg-surface text-ink-950 border border-ink-300 active:bg-ink-100",
-  ghost: "bg-transparent text-ink-700 border border-transparent active:bg-ink-100",
-  danger: "bg-surface text-ink-950 border border-ink-950 active:bg-ink-100",
+  primary: "bg-ink-950 text-paper border border-ink-950 hover:bg-ink-800 active:bg-ink-800",
+  secondary: "bg-surface text-ink-950 border border-ink-300 hover:border-ink-950 active:bg-ink-100",
+  ghost: "bg-transparent text-ink-700 border border-transparent hover:bg-ink-100 hover:text-ink-950 active:bg-ink-100",
+  danger: "bg-surface text-ink-950 border border-ink-950 hover:bg-ink-100 active:bg-ink-100",
 };
 
 const sizes: Record<Size, string> = {
   sm: "text-sm px-3 py-1.5",
   md: "text-sm px-4 py-2",
+  lg: "text-base px-5 py-2.5",
 };
+
+/** Button styling for non-button elements (e.g. a Next <Link> that should look like a button). */
+export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {
+  return cn(base, variants[variant], sizes[size], className);
+}
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", ...props }, ref) => {
-    return (
-      <button
-        ref={ref}
-        className={cn(base, variants[variant], sizes[size], className)}
-        {...props}
-      />
-    );
+    return <button ref={ref} className={buttonClass(variant, size, className)} {...props} />;
   }
 );
 Button.displayName = "Button";
+
+/** Small inline spinner — a rotating ring, monochrome. */
+export function Spinner({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "inline-block w-3.5 h-3.5 rounded-full border-2 border-current border-r-transparent animate-spin",
+        className
+      )}
+    />
+  );
+}

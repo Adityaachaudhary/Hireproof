@@ -4,6 +4,8 @@ import { useState } from "react";
 import type { Kit, Question } from "@/types/kit";
 import { Button } from "@/components/ui/Button";
 import { Panel, IdTag, PriorityTag, StateTag, DifficultyDots } from "@/components/ui/Panel";
+import { AutoTextarea } from "@/components/ui/AutoTextarea";
+import { RegenerateButton } from "@/components/builder/RegenerateButton";
 import {
   updateQuestion,
   moveQuestionCategory,
@@ -64,25 +66,25 @@ export function QuestionsPanel({
         <Button size="sm" variant="secondary" onClick={() => onChange(addManualQuestion(kit, activeCategory))}>
           + Add question
         </Button>
-        <Button
-          size="sm"
-          variant="ghost"
-          disabled={regeneratingSection === activeCategory}
+        <RegenerateButton
+          busy={regeneratingSection === activeCategory}
           onClick={() => onRegenerate(activeCategory)}
-        >
-          {regeneratingSection === activeCategory ? "Regenerating…" : `Regenerate ${CATEGORY_LABEL[activeCategory].toLowerCase()}`}
-        </Button>
+          label={`Regenerate ${CATEGORY_LABEL[activeCategory].toLowerCase()}`}
+        />
       </div>
 
       {questionsInCategory.length === 0 && (
-        <Panel className="p-6 text-center text-sm text-ink-600 font-serif">
-          No {CATEGORY_LABEL[activeCategory].toLowerCase()} questions yet.
-        </Panel>
+        <div className="border border-dashed border-ink-300 rounded p-10 text-center">
+          <p className="text-sm text-ink-600 font-serif mb-1">
+            No {CATEGORY_LABEL[activeCategory].toLowerCase()} questions yet.
+          </p>
+          <p className="text-xs text-ink-500 font-mono">Add one yourself, or regenerate this category.</p>
+        </div>
       )}
 
       <div className="space-y-3">
         {questionsInCategory.map((q, idx) => (
-          <Panel key={q.id} className="p-4">
+          <Panel key={q.id} className="p-4 hover:border-ink-300 transition-colors">
             <div className="flex items-start justify-between gap-3 mb-2">
               <div className="flex items-center gap-2 flex-wrap">
                 <IdTag id={q.id} />
@@ -98,7 +100,7 @@ export function QuestionsPanel({
                   aria-label="Move up"
                   onClick={() => onChange(reorderQuestion(kit, q.id, "up"))}
                   disabled={idx === 0}
-                  className="text-ink-600 disabled:opacity-30 px-1.5"
+                  className="text-ink-600 hover:text-ink-950 hover:bg-ink-100 rounded disabled:opacity-30 disabled:hover:bg-transparent px-1.5"
                 >
                   ↑
                 </button>
@@ -107,7 +109,7 @@ export function QuestionsPanel({
                   aria-label="Move down"
                   onClick={() => onChange(reorderQuestion(kit, q.id, "down"))}
                   disabled={idx === questionsInCategory.length - 1}
-                  className="text-ink-600 disabled:opacity-30 px-1.5"
+                  className="text-ink-600 hover:text-ink-950 hover:bg-ink-100 rounded disabled:opacity-30 disabled:hover:bg-transparent px-1.5"
                 >
                   ↓
                 </button>
@@ -127,25 +129,29 @@ export function QuestionsPanel({
                   type="button"
                   aria-label="Delete question"
                   onClick={() => onChange(deleteQuestion(kit, q.id))}
-                  className="text-ink-600 px-1.5"
+                  className="text-ink-600 hover:text-ink-950 hover:bg-ink-100 rounded px-1.5"
                 >
                   ✕
                 </button>
               </div>
             </div>
 
-            <textarea
+            <AutoTextarea
+              aria-label="Question prompt"
               value={q.prompt}
               onChange={(e) => onChange(updateQuestion(kit, q.id, { prompt: e.target.value }))}
-              className="w-full font-serif text-sm text-ink-950 bg-transparent border-none p-0 resize-none focus-visible:outline-none mb-3"
-              rows={3}
+              placeholder="Write the question…"
+              className="w-full font-serif text-[15px] leading-relaxed text-ink-950 bg-transparent border-none p-0 resize-none focus-visible:outline-none mb-3"
+              minRows={1}
             />
             <label className="block text-[10px] font-sans font-semibold text-ink-400 uppercase tracking-widest mb-1.5">Answer outline</label>
-            <textarea
+            <AutoTextarea
+              aria-label="Answer outline"
               value={q.answer_outline}
               onChange={(e) => onChange(updateQuestion(kit, q.id, { answer_outline: e.target.value }))}
-              className="w-full font-serif text-sm text-ink-600 bg-ink-100/40 border border-ink-200 rounded p-2.5 resize-y focus-visible:border-ink-950 focus-visible:outline-none"
-              rows={5}
+              placeholder="Key points a strong answer should hit…"
+              className="w-full font-serif text-sm leading-relaxed text-ink-700 bg-ink-100/40 border border-ink-200 rounded p-2.5 resize-none focus-visible:border-ink-950 focus-visible:outline-none"
+              minRows={3}
             />
 
             <div className="flex items-center gap-2 mt-2">

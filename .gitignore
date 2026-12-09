@@ -25,6 +25,11 @@ next-env.d.ts
 
 # CLI output artifacts
 kits.json
+cli-batch-cases.json
 
 # Proxy
 proxy.ts
+
+# Leftover build/module directories
+.next_old/
+node_modules_old/

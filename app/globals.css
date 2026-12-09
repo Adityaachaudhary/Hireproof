@@ -51,6 +51,62 @@ body {
   100% { transform: translateX(150%); }
 }
 
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.animate-fade-up {
+  animation: fade-up 260ms ease-out both;
+}
+
+/* Skeleton placeholder used by loading.tsx screens. */
+.skeleton {
+  background-color: theme("colors.ink.100");
+  background-image: linear-gradient(
+    90deg,
+    theme("colors.ink.100") 0px,
+    theme("colors.paper") 120px,
+    theme("colors.ink.100") 240px
+  );
+  background-size: 800px 100%;
+  background-repeat: no-repeat;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 3px;
+}
+
+/* Subtle dotted-paper texture for hero / empty states. */
+.bg-dots {
+  background-image: radial-gradient(theme("colors.ink.200") 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* 3D flip for practice flashcards. */
+.flip-scene { perspective: 1400px; }
+.flip-card {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 480ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.flip-card.is-flipped { transform: rotateY(180deg); }
+/* Both faces share one grid cell so the card is as tall as the taller face. */
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back { transform: rotateY(180deg); }
+
 /* Custom scrollbar kept plain/monochrome rather than the browser default accent. */
 ::-webkit-scrollbar {
   width: 8px;

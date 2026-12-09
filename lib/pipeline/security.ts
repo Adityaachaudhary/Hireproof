@@ -14,12 +14,28 @@ const PRIVATE_HOST_PATTERNS = [
   /^192\.168\./,
   /^172\.(1[6-9]|2\d|3[0-1])\./,
   /^0\.0\.0\.0$/,
-  /^\[?::1\]?$/,
   /^169\.254\./, // link-local / cloud metadata range
+  /^::1$/,
+  /^0:0:0:0:0:0:0:1$/i,
+  /^fe80:/i, // IPv6 link-local
+  /^fc/i, // IPv6 unique local (fc00::/7)
+  /^fd/i, // IPv6 unique local (fc00::/7)
+  /^::ffff:(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.|169\.254\.|0\.0\.0\.0)/i,
 ];
 
+function normalizeHostname(hostname: string): string {
+  const lower = hostname.toLowerCase().trim();
+  // URL.hostname may include brackets for IPv6 literals.
+  if (lower.startsWith("[") && lower.endsWith("]")) {
+    return lower.slice(1, -1);
+  }
+  return lower;
+}
+
 export function isPrivateOrLoopbackHost(hostname: string): boolean {
-  return PRIVATE_HOST_PATTERNS.some((re) => re.test(hostname));
+  const normalized = normalizeHostname(hostname);
+  if (normalized === "localhost" || normalized.endsWith(".localhost")) return true;
+  return PRIVATE_HOST_PATTERNS.some((re) => re.test(normalized));
 }
 
 export function assertFetchableUrl(rawUrl: string): URL {
