@@ -89,7 +89,9 @@ requirements across **all** kits and suggests which story answers which question
 
 ---
 
-## Tier 2: strong additions
+## Tier 2: strong additions (dropped, not planned)
+
+Decided 2026-12-14: none of these will be built for now.
 
 | Feature | Why | Notes |
 |---|---|---|
@@ -105,8 +107,8 @@ requirements across **all** kits and suggests which story answers which question
 
 ## Tier 3: growth and reach
 
-- [ ] **Browser extension**: "Create prep kit" button on LinkedIn/Indeed job pages (biggest growth lever, removes copy-paste)
-- [ ] **Application tracker**: all applications + stages on the dashboard, each linked to its kit
+- [x] **Application tracker**: v1 built. Board of all applications by stage on the dashboard, each linked to its kit, 0 AI calls. Design doc: `docs/features/application-tracker.md`
+- [ ] **Browser extension**: "Create prep kit" button on LinkedIn/Indeed job pages (biggest growth lever, removes copy-paste). Maybe later
 - [ ] **Share with a mentor**: read-only link with comments on answers
 - [ ] **Technical practice mapping**: requirement → practice problem types / resources
 
@@ -114,12 +116,13 @@ requirements across **all** kits and suggests which story answers which question
 
 ## Recommended build order
 
-1. **Resume gap analysis** (Tier 1 #1): v1 built; apply migration 0002
-2. **Mock interview with feedback** (Tier 1 #2): v1 built; apply migration 0005
-3. **Story bank** (Tier 1 #3): v1 built; apply migration 0003
-4. **Daily loop** (Tier 1 #4): v1 built (interview date, SRS, Today queue, streak); apply migration 0004
-5. Tier 2 items, smallest first ("questions to ask them", cheat sheet, .ics)
-6. Tier 3
+1. **Resume gap analysis** (Tier 1 #1): shipped (migration 0002)
+2. **Mock interview with feedback** (Tier 1 #2): shipped (migration 0005)
+3. **Story bank** (Tier 1 #3): shipped (migration 0003)
+4. **Daily loop** (Tier 1 #4): shipped (interview date, SRS, Today queue, streak; migration 0004)
+5. ~~Tier 2~~: dropped
+6. **Application tracker** (Tier 3): v1 built (migration 0007)
+7. Later, maybe: browser extension, mentor sharing, technical practice mapping
 
 ## Conventions for new features
 

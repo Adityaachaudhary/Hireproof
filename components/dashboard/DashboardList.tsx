@@ -8,6 +8,8 @@ import { Meter } from "@/components/ui/Panel";
 import { Spinner } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import type { KitStats } from "@/lib/ui/kitStats";
+import type { ApplicationInfo } from "@/types/application";
+import { StageBadge } from "@/components/application/StageSelect";
 
 type KitStatus = "pending" | "researching" | "generating" | "ready" | "failed";
 
@@ -21,6 +23,9 @@ export interface DashboardKit {
   company: string | null;
   role: string | null;
   stats: KitStats | null;
+  /** Application tracker fields (kits.app_*); defaults until migration 0007 is applied. */
+  application: ApplicationInfo;
+  interview_date: string | null;
 }
 
 type Filter = "all" | "ready" | "in-progress" | "failed";
@@ -40,7 +45,13 @@ function matchesFilter(kit: DashboardKit, filter: Filter) {
   return kit.status !== "ready" && kit.status !== "failed";
 }
 
-export function DashboardList({ initialKits }: { initialKits: DashboardKit[] }) {
+export function DashboardList({
+  initialKits,
+  showStage = false,
+}: {
+  initialKits: DashboardKit[];
+  showStage?: boolean;
+}) {
   const router = useRouter();
   const toast = useToast();
   const [kits, setKits] = useState(initialKits);
@@ -190,7 +201,8 @@ export function DashboardList({ initialKits }: { initialKits: DashboardKit[] }) 
                   <p className="mt-4 text-xs font-mono text-ink-500">Generation failed — open to retry.</p>
                 )}
 
-                <p className="mt-3 pt-3 border-t border-ink-100 text-[11px] text-ink-400 font-mono flex flex-wrap gap-x-3 gap-y-1">
+                <p className="mt-3 pt-3 border-t border-ink-100 text-[11px] text-ink-400 font-mono flex flex-wrap items-center gap-x-3 gap-y-1">
+                  {showStage && <StageBadge stage={kit.application.stage} />}
                   <span>{kit.input_days} day{kit.input_days === 1 ? "" : "s"}</span>
                   {kit.stats && <span>{kit.stats.questions} questions</span>}
                   {kit.stats && <span>{kit.stats.flashcards} cards</span>}

@@ -19,6 +19,8 @@ import { MockPanel } from "@/components/builder/MockPanel";
 import type { GapAnalysis } from "@/types/gap";
 import { InterviewDateControl, useToday } from "@/components/practice/InterviewDate";
 import { interviewCountdown } from "@/lib/practice/dates";
+import { ApplicationControl } from "@/components/application/ApplicationControl";
+import { DEFAULT_APPLICATION, type ApplicationInfo } from "@/types/application";
 
 type Tab = "brief" | "role" | "fit" | "questions" | "stories" | "mock" | "flashcards" | "schedule";
 const TABS: { id: Tab; label: string }[] = [
@@ -51,12 +53,14 @@ export function KitBuilder({
   days: initialDays,
   initialGapAnalysis = null,
   initialInterviewDate = null,
+  initialApplication = DEFAULT_APPLICATION,
 }: {
   kitId: string;
   initialKit: Kit;
   days: number;
   initialGapAnalysis?: GapAnalysis | null;
   initialInterviewDate?: string | null;
+  initialApplication?: ApplicationInfo;
 }) {
   const toast = useToast();
   const [kit, setKit] = useState<Kit>(initialKit);
@@ -194,7 +198,8 @@ export function KitBuilder({
             {kit.role.seniority ? ` · ${kit.role.seniority}` : ""}
             {kit.source.location ? ` · ${kit.source.location}` : ""}
           </p>
-          <div className="mt-3">
+          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <ApplicationControl kitId={kitId} initial={initialApplication} />
             <InterviewDateControl
               kitId={kitId}
               date={interviewDate}

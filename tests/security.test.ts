@@ -81,10 +81,14 @@ describe("fetchPage redirect SSRF guards", () => {
 
   beforeEach(() => {
     delete process.env.ALLOW_LOCAL_FETCH;
+    // fetchPage caches robots.txt per origin at module level; a fresh module per
+    // test keeps each test's mocked fetch sequence starting with its robots.txt.
+    vi.resetModules();
   });
 
   afterEach(() => {
-    process.env.ALLOW_LOCAL_FETCH = originalAllowLocal;
+    if (originalAllowLocal === undefined) delete process.env.ALLOW_LOCAL_FETCH;
+    else process.env.ALLOW_LOCAL_FETCH = originalAllowLocal;
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
@@ -130,6 +134,7 @@ describe("fetchPage redirect SSRF guards", () => {
     mockFetchSequence([
       new Response("", { status: 404 }), // robots.txt
       new Response(null, { status: 302, headers: { location: "https://safe.example.com/final" } }),
+      new Response("", { status: 404 }), // robots.txt for the new origin
       new Response(html, { status: 200, headers: { "content-type": "text/html" } }),
     ]);
 

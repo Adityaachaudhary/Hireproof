@@ -11,6 +11,7 @@ import { useToast } from "@/components/ui/Toast";
 import { KitBuilder } from "@/components/builder/KitBuilder";
 import { saveDraft } from "@/lib/ui/draft";
 import { safeParseGapAnalysis } from "@/types/gap";
+import { applicationFromRow } from "@/types/application";
 
 type KitStatus = "pending" | "researching" | "generating" | "ready" | "failed";
 
@@ -101,6 +102,7 @@ export function KitView({ kitId, initial }: { kitId: string; initial: KitRow }) 
         days={row.input_days}
         initialGapAnalysis={safeParseGapAnalysis(row.gap_analysis)}
         initialInterviewDate={row.interview_date ?? null}
+        initialApplication={applicationFromRow(row as unknown as Record<string, unknown>)}
       />
     );
   }
