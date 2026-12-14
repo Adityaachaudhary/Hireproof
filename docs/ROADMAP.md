@@ -71,11 +71,12 @@ structure check (behavioural), and one realistic follow-up question.
 - Notes: voice via Whisper on Groq (same provider, free tier). Store attempts
   per question so progress can be shown over time.
 
-### 3. Story bank (STAR stories) `[ ]`
+### 3. Story bank (STAR stories) `[x]` v1 built
 Write 6–10 career stories once; the app links them to behavioural
 requirements across **all** kits and suggests which story answers which question.
 - Why: reusable across applications, so users come back.
 - Notes: user-level data (not per-kit), pairs naturally with the resume profile from #1.
+- Design doc: `docs/features/story-bank.md` (rules-only matching, AI drafts grounded in the resume)
 
 ### 4. Daily practice loop `[ ]`
 - Real **interview date** instead of "days until interview" (schedule shows "Today: Day 3")
@@ -113,7 +114,7 @@ requirements across **all** kits and suggests which story answers which question
 
 1. **Resume gap analysis** (Tier 1 #1): v1 built; apply migration 0002
 2. **Mock interview with feedback** (Tier 1 #2)
-3. **Story bank** (Tier 1 #3): reuses the resume profile
+3. **Story bank** (Tier 1 #3): v1 built; apply migration 0003
 4. **Daily loop** (Tier 1 #4): interview date, SRS, reminders
 5. Tier 2 items, smallest first ("questions to ask them", cheat sheet, .ics)
 6. Tier 3

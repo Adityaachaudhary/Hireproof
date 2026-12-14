@@ -14,14 +14,16 @@ import { QuestionsPanel } from "@/components/builder/QuestionsPanel";
 import { FlashcardsPanel } from "@/components/builder/FlashcardsPanel";
 import { ScheduleView, RoleRequirementsView } from "@/components/builder/ScheduleAndRole";
 import { FitPanel } from "@/components/builder/FitPanel";
+import { StoriesPanel } from "@/components/builder/StoriesPanel";
 import type { GapAnalysis } from "@/types/gap";
 
-type Tab = "brief" | "role" | "fit" | "questions" | "flashcards" | "schedule";
+type Tab = "brief" | "role" | "fit" | "questions" | "stories" | "flashcards" | "schedule";
 const TABS: { id: Tab; label: string }[] = [
   { id: "brief", label: "Company brief" },
   { id: "role", label: "Role & requirements" },
   { id: "fit", label: "Your fit" },
   { id: "questions", label: "Questions" },
+  { id: "stories", label: "Stories" },
   { id: "flashcards", label: "Flashcards" },
   { id: "schedule", label: "Schedule" },
 ];
@@ -315,6 +317,8 @@ export function KitBuilder({
             regeneratingSection={regeneratingSection}
           />
         )}
+
+        {activeTab === "stories" && <StoriesPanel kit={kit} />}
 
         {activeTab === "flashcards" && <FlashcardsPanel kit={kit} onChange={setKit} kitId={kitId} />}
 

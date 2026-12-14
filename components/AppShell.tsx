@@ -17,9 +17,17 @@ const PlusIcon = ({ size = 14 }: { size?: number }) => (
   </svg>
 );
 
+const BookIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 14 14" fill="none" className="shrink-0">
+    <path d="M2 2.5h3.5A1.5 1.5 0 0 1 7 4v8a1.2 1.2 0 0 0-1.2-1.2H2z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+    <path d="M12 2.5H8.5A1.5 1.5 0 0 0 7 4v8a1.2 1.2 0 0 1 1.2-1.2H12z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+  </svg>
+);
+
 const NAV = [
   { key: "dashboard", href: "/dashboard", label: "Your kits", mobileLabel: "Kits", Icon: GridIcon },
   { key: "new", href: "/kits/new", label: "New kit", mobileLabel: "New", Icon: PlusIcon },
+  { key: "stories", href: "/stories", label: "Story bank", mobileLabel: "Stories", Icon: BookIcon },
 ] as const;
 
 export function AppShell({

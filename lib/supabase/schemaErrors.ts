@@ -8,3 +8,6 @@ export function isMissingSchemaError(error: { code?: string } | null | undefined
 
 export const GAP_MIGRATION_MESSAGE =
   "Resume storage isn't set up yet — apply supabase/migrations/0002_resumes_gap_analysis.sql to your Supabase project.";
+
+export const STORY_MIGRATION_MESSAGE =
+  "The story bank isn't set up yet — apply supabase/migrations/0003_story_bank.sql to your Supabase project.";
