@@ -63,13 +63,14 @@ every requirement equally.
 - Builds on: `role.requirements` (stable ids `r1…`), `callGroqJSON`, readiness score.
 - Design doc: `docs/features/resume-gap-analysis.md` (hybrid: rules + one AI call, verified evidence)
 
-### 2. Mock interview with AI feedback `[ ]`
+### 2. Mock interview with AI feedback `[x]` v1 built
 Answer a question by typing or voice; get feedback against that question's
 `answer_outline` and linked requirements: what you missed, a score, STAR
 structure check (behavioural), and one realistic follow-up question.
 - Why: today questions can only be *read*, not *practised*. Biggest single gap.
-- Notes: voice via Whisper on Groq (same provider, free tier). Store attempts
-  per question so progress can be shown over time.
+- Notes: voice via the browser's speech recognition (0 Groq calls; Whisper is a
+  later opt-in). Store attempts per question so progress can be shown over time.
+- Design doc: `docs/features/mock-interview.md` (1 Groq call per answer, +1 per follow-up; 40/day cap)
 
 ### 3. Story bank (STAR stories) `[x]` v1 built
 Write 6–10 career stories once; the app links them to behavioural
@@ -114,7 +115,7 @@ requirements across **all** kits and suggests which story answers which question
 ## Recommended build order
 
 1. **Resume gap analysis** (Tier 1 #1): v1 built; apply migration 0002
-2. **Mock interview with feedback** (Tier 1 #2)
+2. **Mock interview with feedback** (Tier 1 #2): v1 built; apply migration 0005
 3. **Story bank** (Tier 1 #3): v1 built; apply migration 0003
 4. **Daily loop** (Tier 1 #4): v1 built (interview date, SRS, Today queue, streak); apply migration 0004
 5. Tier 2 items, smallest first ("questions to ask them", cheat sheet, .ics)

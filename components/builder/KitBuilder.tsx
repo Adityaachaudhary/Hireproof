@@ -15,17 +15,19 @@ import { FlashcardsPanel } from "@/components/builder/FlashcardsPanel";
 import { ScheduleView, RoleRequirementsView } from "@/components/builder/ScheduleAndRole";
 import { FitPanel } from "@/components/builder/FitPanel";
 import { StoriesPanel } from "@/components/builder/StoriesPanel";
+import { MockPanel } from "@/components/builder/MockPanel";
 import type { GapAnalysis } from "@/types/gap";
 import { InterviewDateControl, useToday } from "@/components/practice/InterviewDate";
 import { interviewCountdown } from "@/lib/practice/dates";
 
-type Tab = "brief" | "role" | "fit" | "questions" | "stories" | "flashcards" | "schedule";
+type Tab = "brief" | "role" | "fit" | "questions" | "stories" | "mock" | "flashcards" | "schedule";
 const TABS: { id: Tab; label: string }[] = [
   { id: "brief", label: "Company brief" },
   { id: "role", label: "Role & requirements" },
   { id: "fit", label: "Your fit" },
   { id: "questions", label: "Questions" },
   { id: "stories", label: "Stories" },
+  { id: "mock", label: "Mock interview" },
   { id: "flashcards", label: "Flashcards" },
   { id: "schedule", label: "Schedule" },
 ];
@@ -223,6 +225,9 @@ export function KitBuilder({
           </div>
           <div className="flex items-center gap-3">
             <SaveIndicator state={saveState} onRetry={() => persist(kit)} />
+            <Link href={`/kits/${kitId}/mock`} className={buttonClass("secondary", "md")}>
+              Mock interview
+            </Link>
             <Link href={`/kits/${kitId}/practice`} className={buttonClass("primary", "md")}>
               Practice mode →
             </Link>
@@ -332,10 +337,13 @@ export function KitBuilder({
             onChange={setKit}
             onRegenerate={handleRegenerate}
             regeneratingSection={regeneratingSection}
+            kitId={kitId}
           />
         )}
 
         {activeTab === "stories" && <StoriesPanel kit={kit} />}
+
+        {activeTab === "mock" && <MockPanel kit={kit} kitId={kitId} />}
 
         {activeTab === "flashcards" && <FlashcardsPanel kit={kit} onChange={setKit} kitId={kitId} />}
 

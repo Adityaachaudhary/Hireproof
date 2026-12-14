@@ -14,3 +14,6 @@ export const STORY_MIGRATION_MESSAGE =
 
 export const PRACTICE_MIGRATION_MESSAGE =
   "The daily practice loop isn't set up yet — apply supabase/migrations/0004_daily_practice_loop.sql to your Supabase project.";
+
+export const MOCK_MIGRATION_MESSAGE =
+  "Mock interviews aren't set up yet — apply supabase/migrations/0005_mock_interviews.sql to your Supabase project.";

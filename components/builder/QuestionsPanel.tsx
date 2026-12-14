@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { Kit, Question } from "@/types/kit";
 import { Button } from "@/components/ui/Button";
@@ -27,11 +28,14 @@ export function QuestionsPanel({
   onChange,
   onRegenerate,
   regeneratingSection,
+  kitId,
 }: {
   kit: Kit;
   onChange: (kit: Kit) => void;
   onRegenerate: (section: Question["category"]) => void;
   regeneratingSection: string | null;
+  /** When set, each question links to the mock interview for it. */
+  kitId?: string;
 }) {
   const [activeCategory, setActiveCategory] = useState<Question["category"]>("technical");
   const requirementById = new Map(kit.role.requirements.map((r) => [r.id, r]));
@@ -93,6 +97,14 @@ export function QuestionsPanel({
                   return req ? <PriorityTag key={rid} priority={req.priority} /> : null;
                 })}
                 <StateTag state={q.state} />
+                {kitId && (
+                  <Link
+                    href={`/kits/${kitId}/mock?q=${encodeURIComponent(q.id)}`}
+                    className="text-xs font-mono text-ink-500 hover:text-ink-950 underline underline-offset-2"
+                  >
+                    practise answering →
+                  </Link>
+                )}
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 <button
