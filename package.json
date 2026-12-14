@@ -20,10 +20,12 @@
     "cheerio": "^1.0.0",
     "clsx": "^2.1.1",
     "groq-sdk": "^0.7.0",
+    "mammoth": "^1.13.1",
     "next": "16.3.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "robots-parser": "^3.0.1",
+    "unpdf": "^3.1.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {

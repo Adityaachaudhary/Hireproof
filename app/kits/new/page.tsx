@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
@@ -60,6 +61,7 @@ export default function NewKitPage() {
   const [fileName, setFileName] = useState<string | null>(null);
   const [fileError, setFileError] = useState<string | undefined>();
   const [submitError, setSubmitError] = useState<string | undefined>();
+  const [dupKitId, setDupKitId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   // Prefill from a hand-off (e.g. "Edit inputs" on a failed kit).
@@ -115,6 +117,7 @@ export default function NewKitPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitError(undefined);
+    setDupKitId(null);
     setSubmitting(true);
 
     try {
@@ -125,9 +128,15 @@ export default function NewKitPage() {
         return;
       }
 
-      // Resubmitting inputs whose earlier kit *failed* would otherwise just
-      // reopen that failed kit (duplicate detection). Replace it with a fresh run.
       const single: CreateResult | undefined = cases.length === 1 ? data.results?.[0] : undefined;
+
+      // Duplicate and still good — show a banner instead of silently redirecting.
+      if (single?.deduped && single.status !== "failed" && single.id) {
+        setDupKitId(single.id);
+        return;
+      }
+
+      // Resubmitting inputs whose earlier kit *failed* — replace it with a fresh run.
       if (single?.deduped && single.status === "failed" && single.id) {
         const del = await fetch(`/api/kits/${single.id}`, { method: "DELETE" });
         if (del.ok) {
@@ -302,6 +311,26 @@ export default function NewKitPage() {
               </div>
             )}
           </div>
+
+          {dupKitId && (
+            <div className="flex items-start gap-3 border border-ink-300 rounded px-4 py-3 bg-surface text-sm font-sans">
+              <span aria-hidden className="font-mono text-ink-400 mt-px">○</span>
+              <p className="flex-1 text-ink-800">
+                We already have a kit for this job description and company.{" "}
+                <Link href={`/kits/${dupKitId}`} className="underline underline-offset-2 font-medium text-ink-950 hover:opacity-70">
+                  Open existing kit →
+                </Link>
+              </p>
+              <button
+                type="button"
+                onClick={() => setDupKitId(null)}
+                aria-label="Dismiss"
+                className="text-ink-400 hover:text-ink-950 text-xs"
+              >
+                ✕
+              </button>
+            </div>
+          )}
 
           <FieldError>{submitError}</FieldError>
 

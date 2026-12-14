@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Kit } from "@/types/kit";
 import { StatusPill } from "@/components/StatusPill";
 import { Panel } from "@/components/ui/Panel";
@@ -10,6 +10,7 @@ import { Button, Spinner, buttonClass } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { KitBuilder } from "@/components/builder/KitBuilder";
 import { saveDraft } from "@/lib/ui/draft";
+import { safeParseGapAnalysis } from "@/types/gap";
 
 type KitStatus = "pending" | "researching" | "generating" | "ready" | "failed";
 
@@ -23,9 +24,9 @@ export interface KitRow {
   kit_data: Kit | null;
   input_jd?: string;
   input_company_url?: string;
+  /** Resume fit analysis (kits.gap_analysis); absent until migration 0002 is applied. */
+  gap_analysis?: unknown;
 }
-
-const POLL_INTERVAL_MS = 2500;
 
 /**
  * The pipeline reports free-text progress steps (see lib/pipeline/orchestrator.ts).
@@ -51,31 +52,54 @@ function stepIndexFor(step: string | null): number {
 
 export function KitView({ kitId, initial }: { kitId: string; initial: KitRow }) {
   const [row, setRow] = useState<KitRow>(initial);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Use SSE for live progress updates instead of polling every 2.5 s.
+  // When the kit reaches a terminal state the server closes the stream;
+  // we then fetch the full row once to get kit_data.
   useEffect(() => {
-    const isTerminal = row.status === "ready" || row.status === "failed";
-    if (isTerminal) return;
+    if (row.status === "ready" || row.status === "failed") return;
 
-    timerRef.current = setTimeout(async () => {
+    const es = new EventSource(`/api/kits/${kitId}/progress`);
+
+    es.onmessage = async (e: MessageEvent) => {
       try {
-        const res = await fetch(`/api/kits/${kitId}`);
-        if (res.ok) {
-          const data = await res.json();
-          setRow(data.kit);
-        }
-      } catch {
-        // transient network issue — the next poll tick will retry
-      }
-    }, POLL_INTERVAL_MS);
+        const payload = JSON.parse(e.data as string) as {
+          status?: string;
+          progress_step?: string | null;
+          error_message?: string | null;
+          error?: string;
+        };
+        if (payload.error) { es.close(); return; }
 
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
+        const status = payload.status as KitStatus;
+        setRow((prev) => ({ ...prev, status, progress_step: payload.progress_step ?? null, error_message: payload.error_message ?? null }));
+
+        if (status === "ready" || status === "failed") {
+          es.close();
+          // Fetch the full row so kit_data is available for KitBuilder.
+          const res = await fetch(`/api/kits/${kitId}`);
+          if (res.ok) {
+            const data = await res.json() as { kit: KitRow };
+            setRow(data.kit);
+          }
+        }
+      } catch { /* malformed event — ignore */ }
     };
-  }, [row, kitId]);
+
+    es.onerror = () => es.close();
+
+    return () => es.close();
+  }, [kitId]);
 
   if (row.status === "ready" && row.kit_data) {
-    return <KitBuilder kitId={kitId} initialKit={row.kit_data} days={row.input_days} />;
+    return (
+      <KitBuilder
+        kitId={kitId}
+        initialKit={row.kit_data}
+        days={row.input_days}
+        initialGapAnalysis={safeParseGapAnalysis(row.gap_analysis)}
+      />
+    );
   }
 
   if (row.status === "failed") {

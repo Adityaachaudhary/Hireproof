@@ -13,11 +13,14 @@ import { RegenerateButton } from "@/components/builder/RegenerateButton";
 import { QuestionsPanel } from "@/components/builder/QuestionsPanel";
 import { FlashcardsPanel } from "@/components/builder/FlashcardsPanel";
 import { ScheduleView, RoleRequirementsView } from "@/components/builder/ScheduleAndRole";
+import { FitPanel } from "@/components/builder/FitPanel";
+import type { GapAnalysis } from "@/types/gap";
 
-type Tab = "brief" | "role" | "questions" | "flashcards" | "schedule";
+type Tab = "brief" | "role" | "fit" | "questions" | "flashcards" | "schedule";
 const TABS: { id: Tab; label: string }[] = [
   { id: "brief", label: "Company brief" },
   { id: "role", label: "Role & requirements" },
+  { id: "fit", label: "Your fit" },
   { id: "questions", label: "Questions" },
   { id: "flashcards", label: "Flashcards" },
   { id: "schedule", label: "Schedule" },
@@ -36,9 +39,23 @@ const SECTION_LABEL: Record<string, string> = {
   "company-fit": "Company fit questions",
 };
 
-export function KitBuilder({ kitId, initialKit, days }: { kitId: string; initialKit: Kit; days: number }) {
+export function KitBuilder({
+  kitId,
+  initialKit,
+  days: initialDays,
+  initialGapAnalysis = null,
+}: {
+  kitId: string;
+  initialKit: Kit;
+  days: number;
+  initialGapAnalysis?: GapAnalysis | null;
+}) {
   const toast = useToast();
   const [kit, setKit] = useState<Kit>(initialKit);
+  // Stored in kits.gap_analysis, separate from kit_data — never part of autosave.
+  const [gapAnalysis, setGapAnalysis] = useState<GapAnalysis | null>(initialGapAnalysis);
+  const [days, setDays] = useState(initialDays);
+  const [rescheduling, setRescheduling] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>("brief");
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const [regeneratingSection, setRegeneratingSection] = useState<string | null>(null);
@@ -90,6 +107,30 @@ export function KitBuilder({ kitId, initialKit, days }: { kitId: string; initial
     window.addEventListener("beforeunload", onBeforeUnload);
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, []);
+
+  async function handleReschedule(newDays: number) {
+    setRescheduling(true);
+    try {
+      const res = await fetch(`/api/kits/${kitId}/reschedule`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ days: newDays }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.kit_data) {
+        setKit(data.kit_data as Kit);
+        setDays(newDays);
+        setSaveState("saved");
+        toast.show(`Schedule updated to ${newDays} day${newDays === 1 ? "" : "s"}.`, "success");
+      } else {
+        toast.show(data?.error?.message ?? "Couldn't update the schedule — please try again.", "error");
+      }
+    } catch {
+      toast.show("Network error while rescheduling — please try again.", "error");
+    } finally {
+      setRescheduling(false);
+    }
+  }
 
   async function handleRegenerate(section: "company_brief" | "schedule" | Question["category"]) {
     setRegeneratingSection(section);
@@ -150,6 +191,16 @@ export function KitBuilder({ kitId, initialKit, days }: { kitId: string; initial
             </div>
             <Meter label="coverage" value={stats.coveragePct} />
             <Meter label="practiced" value={stats.reviewedPct} />
+            {gapAnalysis?.fit_score != null && (
+              <button
+                type="button"
+                onClick={() => setActiveTab("fit")}
+                className="block w-full text-left hover:opacity-80"
+                title="Resume fit — open the Your fit tab"
+              >
+                <Meter label="resume fit" value={gapAnalysis.fit_score} />
+              </button>
+            )}
           </div>
           <div className="flex items-center gap-3">
             <SaveIndicator state={saveState} onRetry={() => persist(kit)} />
@@ -252,6 +303,10 @@ export function KitBuilder({ kitId, initialKit, days }: { kitId: string; initial
 
         {activeTab === "role" && <RoleRequirementsView kit={kit} />}
 
+        {activeTab === "fit" && (
+          <FitPanel kitId={kitId} kit={kit} analysis={gapAnalysis} onAnalysisChange={setGapAnalysis} />
+        )}
+
         {activeTab === "questions" && (
           <QuestionsPanel
             kit={kit}
@@ -266,7 +321,13 @@ export function KitBuilder({ kitId, initialKit, days }: { kitId: string; initial
         {activeTab === "schedule" && (
           <div>
             <SectionToolbar
-              left={<p className="text-xs text-ink-500 font-mono">{days} day(s) requested</p>}
+              left={
+                <DaysEditor
+                  days={days}
+                  busy={rescheduling}
+                  onApply={handleReschedule}
+                />
+              }
             >
               <RegenerateButton
                 busy={regeneratingSection === "schedule"}
@@ -310,5 +371,58 @@ function SaveIndicator({ state, onRetry }: { state: SaveState; onRetry: () => vo
       {state === "saving" ? <Spinner className="w-3 h-3" /> : <span aria-hidden>✓</span>}
       {state === "saving" ? "Saving…" : "Saved"}
     </span>
+  );
+}
+
+const DAY_PRESETS = [3, 5, 7, 14, 30];
+
+function DaysEditor({ days, busy, onApply }: { days: number; busy: boolean; onApply: (d: number) => void }) {
+  const [value, setValue] = useState(days);
+  const changed = value !== days;
+
+  return (
+    <form
+      className="flex items-center gap-2 flex-wrap"
+      onSubmit={(e) => { e.preventDefault(); if (changed && !busy) onApply(value); }}
+    >
+      <label htmlFor="reschedule-days" className="text-xs font-mono text-ink-500 shrink-0">
+        Days:
+      </label>
+      <input
+        id="reschedule-days"
+        type="number"
+        min={1}
+        max={90}
+        value={value}
+        onChange={(e) => setValue(Number(e.target.value))}
+        className="w-16 text-xs font-mono border border-ink-300 rounded-sm px-2 py-1 focus:outline-none focus:border-ink-950"
+      />
+      <div className="flex gap-1">
+        {DAY_PRESETS.map((d) => (
+          <button
+            key={d}
+            type="button"
+            onClick={() => setValue(d)}
+            className={`text-xs font-mono px-1.5 py-0.5 rounded-sm border transition-colors ${
+              value === d
+                ? "bg-ink-950 text-paper border-ink-950"
+                : "border-ink-300 text-ink-500 hover:border-ink-950 hover:text-ink-950"
+            }`}
+          >
+            {d}d
+          </button>
+        ))}
+      </div>
+      {changed && (
+        <button
+          type="submit"
+          disabled={busy}
+          className="flex items-center gap-1 text-xs font-sans font-medium border border-ink-950 rounded-sm px-2 py-1 hover:bg-ink-950 hover:text-paper transition-colors disabled:opacity-50"
+        >
+          {busy ? <Spinner className="w-3 h-3" /> : null}
+          {busy ? "Applying…" : "Apply"}
+        </button>
+      )}
+    </form>
   );
 }

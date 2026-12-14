@@ -51,6 +51,18 @@ export function assertFetchableUrl(rawUrl: string): URL {
   }
 
   const allowLocal = process.env.ALLOW_LOCAL_FETCH === "true";
+
+  // Hard guard: ALLOW_LOCAL_FETCH must never be enabled in production.
+  // A misconfigured deployment env var would otherwise silently open SSRF
+  // against internal infrastructure (cloud metadata endpoints, etc.).
+  if (allowLocal && process.env.NODE_ENV === "production") {
+    throw new PipelineError(
+      "COMPANY_UNREACHABLE",
+      "ALLOW_LOCAL_FETCH=true is not permitted in production (NODE_ENV=production). " +
+        "Remove it from your deployment environment variables."
+    );
+  }
+
   if (!allowLocal && isPrivateOrLoopbackHost(url.hostname)) {
     throw new PipelineError(
       "COMPANY_UNREACHABLE",

@@ -1,0 +1,10 @@
+/**
+ * Detects "table/column doesn't exist" errors from Supabase, so routes can
+ * tell the developer to apply a migration instead of a generic 500.
+ */
+export function isMissingSchemaError(error: { code?: string } | null | undefined): boolean {
+  return Boolean(error?.code && ["42P01", "42703", "PGRST204", "PGRST205"].includes(error.code));
+}
+
+export const GAP_MIGRATION_MESSAGE =
+  "Resume storage isn't set up yet — apply supabase/migrations/0002_resumes_gap_analysis.sql to your Supabase project.";
