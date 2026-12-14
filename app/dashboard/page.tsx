@@ -6,13 +6,27 @@ import { buttonClass } from "@/components/ui/Button";
 import { DashboardList, type DashboardKit } from "@/components/dashboard/DashboardList";
 import { computeKitStats } from "@/lib/ui/kitStats";
 import type { Kit } from "@/types/kit";
+import { TodayCard } from "@/components/practice/TodayCard";
+import { loadPracticeDays, loadReviews } from "@/lib/practice/load";
+import { buildTodayQueue, indexReviews, type QueueKit } from "@/lib/practice/queue";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
-  const { data: kits } = await supabase
-    .from("kits")
-    .select("id, title, status, progress_step, error_message, input_days, created_at, input_company_url, kit_data")
-    .order("created_at", { ascending: false });
+  const [{ data: kits }, reviews, practiceDays] = await Promise.all([
+    supabase
+      .from("kits")
+      .select("id, title, status, progress_step, error_message, input_days, created_at, input_company_url, kit_data")
+      .order("created_at", { ascending: false }),
+    loadReviews(supabase),
+    loadPracticeDays(supabase),
+  ]);
+
+  // Today's counts, from data already loaded (no extra round trips).
+  const queueKits: QueueKit[] = (kits ?? [])
+    .filter((k) => k.status === "ready" && (k.kit_data as Kit | null)?.flashcards?.length)
+    .map((k) => ({ id: k.id, title: k.title ?? "", interview_date: null, flashcards: (k.kit_data as Kit).flashcards }));
+  const now = new Date();
+  const today = buildTodayQueue(queueKits, indexReviews(reviews), now, now.toISOString().slice(0, 10));
 
   // Summarise on the server so the (potentially large) kit_data never ships to the browser.
   const items: DashboardKit[] = (kits ?? []).map((k) => {
@@ -43,6 +57,10 @@ export default async function DashboardPage() {
           </Link>
         )}
       </div>
+
+      {queueKits.length > 0 && (
+        <TodayCard dueTotal={today.dueTotal} newTotal={today.newTotal} practiceDays={practiceDays} />
+      )}
 
       {items.length === 0 ? <EmptyState /> : <DashboardList initialKits={items} />}
     </AppShell>

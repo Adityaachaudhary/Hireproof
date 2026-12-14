@@ -11,3 +11,6 @@ export const GAP_MIGRATION_MESSAGE =
 
 export const STORY_MIGRATION_MESSAGE =
   "The story bank isn't set up yet — apply supabase/migrations/0003_story_bank.sql to your Supabase project.";
+
+export const PRACTICE_MIGRATION_MESSAGE =
+  "The daily practice loop isn't set up yet — apply supabase/migrations/0004_daily_practice_loop.sql to your Supabase project.";

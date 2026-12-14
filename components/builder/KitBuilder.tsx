@@ -16,6 +16,8 @@ import { ScheduleView, RoleRequirementsView } from "@/components/builder/Schedul
 import { FitPanel } from "@/components/builder/FitPanel";
 import { StoriesPanel } from "@/components/builder/StoriesPanel";
 import type { GapAnalysis } from "@/types/gap";
+import { InterviewDateControl, useToday } from "@/components/practice/InterviewDate";
+import { interviewCountdown } from "@/lib/practice/dates";
 
 type Tab = "brief" | "role" | "fit" | "questions" | "stories" | "flashcards" | "schedule";
 const TABS: { id: Tab; label: string }[] = [
@@ -46,17 +48,24 @@ export function KitBuilder({
   initialKit,
   days: initialDays,
   initialGapAnalysis = null,
+  initialInterviewDate = null,
 }: {
   kitId: string;
   initialKit: Kit;
   days: number;
   initialGapAnalysis?: GapAnalysis | null;
+  initialInterviewDate?: string | null;
 }) {
   const toast = useToast();
   const [kit, setKit] = useState<Kit>(initialKit);
   // Stored in kits.gap_analysis, separate from kit_data — never part of autosave.
   const [gapAnalysis, setGapAnalysis] = useState<GapAnalysis | null>(initialGapAnalysis);
   const [days, setDays] = useState(initialDays);
+  // Stored in kits.interview_date, outside kit_data — never part of autosave.
+  const [interviewDate, setInterviewDate] = useState<string | null>(initialInterviewDate);
+  const today = useToday();
+  const countdown = today ? interviewCountdown(interviewDate, kit.schedule.days.length, today) : null;
+  const todayPlanDay = countdown?.status === "active" ? countdown.day : null;
   const [rescheduling, setRescheduling] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>("brief");
   const [saveState, setSaveState] = useState<SaveState>("idle");
@@ -183,6 +192,14 @@ export function KitBuilder({
             {kit.role.seniority ? ` · ${kit.role.seniority}` : ""}
             {kit.source.location ? ` · ${kit.source.location}` : ""}
           </p>
+          <div className="mt-3">
+            <InterviewDateControl
+              kitId={kitId}
+              date={interviewDate}
+              totalDays={kit.schedule.days.length}
+              onChange={setInterviewDate}
+            />
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 sm:items-center lg:items-end xl:items-center shrink-0">
@@ -339,7 +356,7 @@ export function KitBuilder({
                 label="Regenerate schedule"
               />
             </SectionToolbar>
-            <ScheduleView kit={kit} kitId={kitId} />
+            <ScheduleView kit={kit} kitId={kitId} todayDay={todayPlanDay} />
           </div>
         )}
       </div>

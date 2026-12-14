@@ -42,13 +42,17 @@ function useCompletedDays(kitId: string | undefined) {
   return { done, toggle };
 }
 
-export function ScheduleView({ kit, kitId }: { kit: Kit; kitId?: string }) {
+/**
+ * `todayDay`: the plan day matching today, when the kit has an interview
+ * date. It replaces "Up next" with "Today".
+ */
+export function ScheduleView({ kit, kitId, todayDay = null }: { kit: Kit; kitId?: string; todayDay?: number | null }) {
   const questionById = new Map(kit.questions.map((q) => [q.id, q]));
   const { done, toggle } = useCompletedDays(kitId);
   const totalDays = kit.schedule.days.length;
   const doneCount = kit.schedule.days.filter((d) => done.has(d.day)).length;
   const totalMinutes = kit.schedule.days.reduce((n, d) => n + d.minutes, 0);
-  const nextDay = kit.schedule.days.find((d) => !done.has(d.day))?.day;
+  const nextDay = todayDay ?? kit.schedule.days.find((d) => !done.has(d.day))?.day;
 
   return (
     <div>
@@ -103,7 +107,7 @@ export function ScheduleView({ kit, kitId }: { kit: Kit; kitId?: string }) {
                         Day {day.day} · <span className="text-ink-600 font-normal">{day.focus}</span>
                         {isNext && (
                           <span className="ml-2 text-[10px] font-sans font-semibold uppercase tracking-widest border border-ink-950 rounded-sm px-1.5 py-0.5 align-middle">
-                            Up next
+                            {todayDay !== null ? "Today" : "Up next"}
                           </span>
                         )}
                       </p>

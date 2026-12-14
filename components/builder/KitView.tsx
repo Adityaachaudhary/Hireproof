@@ -26,6 +26,8 @@ export interface KitRow {
   input_company_url?: string;
   /** Resume fit analysis (kits.gap_analysis); absent until migration 0002 is applied. */
   gap_analysis?: unknown;
+  /** Real interview date (kits.interview_date); absent until migration 0004 is applied. */
+  interview_date?: string | null;
 }
 
 /**
@@ -98,6 +100,7 @@ export function KitView({ kitId, initial }: { kitId: string; initial: KitRow }) 
         initialKit={row.kit_data}
         days={row.input_days}
         initialGapAnalysis={safeParseGapAnalysis(row.gap_analysis)}
+        initialInterviewDate={row.interview_date ?? null}
       />
     );
   }

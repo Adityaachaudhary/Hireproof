@@ -24,7 +24,15 @@ const BookIcon = ({ size = 14 }: { size?: number }) => (
   </svg>
 );
 
+const SunIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 14 14" fill="none" className="shrink-0">
+    <circle cx="7" cy="7" r="2.6" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M7 1v1.5M7 11.5V13M1 7h1.5M11.5 7H13M2.8 2.8l1 1M10.2 10.2l1 1M2.8 11.2l1-1M10.2 3.8l1-1" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+  </svg>
+);
+
 const NAV = [
+  { key: "today", href: "/today", label: "Today", mobileLabel: "Today", Icon: SunIcon },
   { key: "dashboard", href: "/dashboard", label: "Your kits", mobileLabel: "Kits", Icon: GridIcon },
   { key: "new", href: "/kits/new", label: "New kit", mobileLabel: "New", Icon: PlusIcon },
   { key: "stories", href: "/stories", label: "Story bank", mobileLabel: "Stories", Icon: BookIcon },
@@ -74,7 +82,7 @@ export function AppShell({
             <div className="border border-dashed border-ink-200 rounded p-3">
               <p className="text-[10px] font-sans font-semibold text-ink-400 uppercase tracking-widest mb-1">Tip</p>
               <p className="text-xs font-serif text-ink-600 leading-relaxed">
-                Practice a few flashcards every day — least-confident cards always come up first.
+                Ten minutes on Today&apos;s review each day beats cramming — cards come back right before you&apos;d forget them.
               </p>
             </div>
           </div>

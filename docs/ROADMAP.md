@@ -78,12 +78,13 @@ requirements across **all** kits and suggests which story answers which question
 - Notes: user-level data (not per-kit), pairs naturally with the resume profile from #1.
 - Design doc: `docs/features/story-bank.md` (rules-only matching, AI drafts grounded in the resume)
 
-### 4. Daily practice loop `[ ]`
+### 4. Daily practice loop `[x]` v1 built
 - Real **interview date** instead of "days until interview" (schedule shows "Today: Day 3")
 - **Spaced repetition (SM-2)** replacing the least-confident-first sort (`last_reviewed_at` already stored)
 - A single "today's review" queue across all kits, plus a streak
-- Optional email reminder
+- Optional email reminder (not in v1: needs an email provider + scheduled job)
 - Why: without it, users generate one kit and never return.
+- Design doc: `docs/features/daily-practice-loop.md` (no LLM calls; ratings saved in batches)
 
 ---
 
@@ -115,7 +116,7 @@ requirements across **all** kits and suggests which story answers which question
 1. **Resume gap analysis** (Tier 1 #1): v1 built; apply migration 0002
 2. **Mock interview with feedback** (Tier 1 #2)
 3. **Story bank** (Tier 1 #3): v1 built; apply migration 0003
-4. **Daily loop** (Tier 1 #4): interview date, SRS, reminders
+4. **Daily loop** (Tier 1 #4): v1 built (interview date, SRS, Today queue, streak); apply migration 0004
 5. Tier 2 items, smallest first ("questions to ask them", cheat sheet, .ics)
 6. Tier 3
 
