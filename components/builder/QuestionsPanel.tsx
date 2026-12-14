@@ -53,7 +53,7 @@ export function QuestionsPanel({
               onClick={() => setActiveCategory(cat)}
               className={`text-sm font-sans px-3 py-2 -mb-px border-b-2 transition-colors ${
                 activeCategory === cat
-                  ? "border-ink-950 text-ink-950 font-medium"
+                  ? "border-accent text-ink-950 font-medium"
                   : "border-transparent text-ink-500 hover:text-ink-800"
               }`}
             >
@@ -162,7 +162,7 @@ export function QuestionsPanel({
               value={q.answer_outline}
               onChange={(e) => onChange(updateQuestion(kit, q.id, { answer_outline: e.target.value }))}
               placeholder="Key points a strong answer should hit…"
-              className="w-full font-serif text-sm leading-relaxed text-ink-700 bg-ink-100/40 border border-ink-200 rounded p-2.5 resize-none focus-visible:border-ink-950 focus-visible:outline-none"
+              className="w-full font-serif text-sm leading-relaxed text-ink-700 bg-ink-100/40 border border-ink-200 rounded p-2.5 resize-none focus-visible:border-accent focus-visible:outline-none"
               minRows={3}
             />
 

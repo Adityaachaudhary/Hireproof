@@ -32,7 +32,7 @@ const STAR_FIELDS: { key: "situation" | "task" | "action" | "result"; label: str
 ];
 
 const textareaClass =
-  "w-full bg-surface border border-ink-300 rounded px-3 py-2 text-sm font-serif text-ink-950 placeholder:text-ink-400 focus-visible:border-ink-950 focus-visible:outline-none transition-colors resize-none leading-relaxed";
+  "w-full bg-surface border border-ink-300 rounded px-3 py-2 text-sm font-serif text-ink-950 placeholder:text-ink-400 focus-visible:border-accent focus-visible:outline-none transition-colors resize-none leading-relaxed";
 
 /** A theme chip. Selected = filled, unselected = outline (no colour). */
 export function CompetencyChip({
@@ -48,9 +48,9 @@ export function CompetencyChip({
 }) {
   const className = cn(
     "inline-flex items-center text-xs font-sans px-2 py-0.5 rounded-sm border transition-colors",
-    selected ? "bg-ink-950 text-paper border-ink-950" : "border-ink-300 text-ink-600",
+    selected ? "bg-accent-soft text-accent-ink border-accent/40" : "border-ink-300 text-ink-600",
     muted && !selected && "border-dashed",
-    onClick && !selected && "hover:border-ink-950 hover:text-ink-950"
+    onClick && !selected && "hover:border-ink-400 hover:text-ink-950"
   );
   if (!onClick) return <span className={className}>{COMPETENCY_LABEL[competency]}</span>;
   return (
@@ -145,7 +145,7 @@ export function StoryEditor({
         </p>
       </div>
 
-      {error && <p className="text-sm font-sans text-ink-950 border-l-2 border-ink-950 pl-2">{error}</p>}
+      {error && <p className="text-sm font-sans text-danger bg-danger-soft border border-danger/25 rounded px-3 py-2">{error}</p>}
 
       <div className="flex items-center gap-2 pt-1">
         <Button type="submit" disabled={saving}>

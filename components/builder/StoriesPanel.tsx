@@ -61,7 +61,7 @@ export function StoriesPanel({ kit }: { kit: Kit }) {
   if (error) {
     return (
       <Panel className="p-5">
-        <p className="text-sm font-sans text-ink-950 border-l-2 border-ink-950 pl-2">{error}</p>
+        <p className="text-sm font-sans text-danger bg-danger-soft border border-danger/25 rounded px-3 py-2">{error}</p>
       </Panel>
     );
   }

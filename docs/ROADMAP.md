@@ -42,7 +42,7 @@ UI-only pass; pipeline, API routes and data model unchanged.
 - [x] Auth: clear messages for "email not confirmed" / rate limit; post-signup "check your inbox" notice
 
 ### Phase 1 follow-ups / known issues
-- [ ] Decide on the strict grayscale design (assessment requirement) vs adding one accent colour
+- [x] Grayscale vs colour: decided 2026-12-14. Light/dark themes with one solid accent (deep teal) and muted status colours, no gradients. Theme switch in the navbar (`next-themes`); tokens in `app/globals.css`
 - [ ] Project lives in OneDrive: `node_modules` / `.next` got offloaded to cloud-only and broke the dev server. Move the repo out of OneDrive, or exclude those folders from sync
 - [ ] Delete `node_modules_old/` and `.next_old/` (backup folders, also break `tsc`)
 - [ ] Run `npm run lint`, `npm test`, `npm run build` cleanly (blocked by OneDrive earlier)

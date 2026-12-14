@@ -49,13 +49,23 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             key={t.id}
             role={t.kind === "error" ? "alert" : "status"}
             className={cn(
-              "pointer-events-auto flex items-start gap-3 min-w-[260px] max-w-sm px-4 py-3 rounded border text-sm font-sans shadow-[0_6px_24px_-8px_rgba(0,0,0,0.25)] animate-[toast-in_180ms_ease-out]",
-              t.kind === "error" && "bg-surface text-ink-950 border-ink-950 border-l-4",
-              t.kind === "success" && "bg-ink-950 text-paper border-ink-950",
-              t.kind === "info" && "bg-surface text-ink-950 border-ink-300"
+              "pointer-events-auto flex items-start gap-3 min-w-[260px] max-w-sm px-4 py-3 rounded-lg border border-l-4 bg-surface text-ink-950 text-sm font-sans shadow-pop animate-[toast-in_180ms_ease-out]",
+              t.kind === "error" && "border-ink-200 border-l-danger",
+              t.kind === "success" && "border-ink-200 border-l-success",
+              t.kind === "info" && "border-ink-200 border-l-accent"
             )}
           >
-            <span aria-hidden className="mt-px">{GLYPH[t.kind]}</span>
+            <span
+              aria-hidden
+              className={cn(
+                "mt-px",
+                t.kind === "error" && "text-danger",
+                t.kind === "success" && "text-success",
+                t.kind === "info" && "text-accent"
+              )}
+            >
+              {GLYPH[t.kind]}
+            </span>
             <p className="flex-1 leading-snug">{t.message}</p>
             <button
               type="button"

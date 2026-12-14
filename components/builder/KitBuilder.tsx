@@ -251,7 +251,7 @@ export function KitBuilder({
             onClick={() => setActiveTab(tab.id)}
             className={`text-sm font-sans px-3 py-2 -mb-px border-b-2 transition-colors whitespace-nowrap ${
               activeTab === tab.id
-                ? "border-ink-950 text-ink-950 font-medium"
+                ? "border-accent text-ink-950 font-medium"
                 : "border-transparent text-ink-500 hover:text-ink-800"
             }`}
           >
@@ -284,7 +284,7 @@ export function KitBuilder({
                   id="brief-summary"
                   value={kit.company_brief.summary}
                   onChange={(e) => setKit(updateCompanyBrief(kit, { summary: e.target.value }))}
-                  className="w-full font-serif text-[15px] leading-relaxed text-ink-950 border border-ink-200 rounded p-3 resize-none hover:border-ink-300 focus-visible:border-ink-950 focus-visible:outline-none transition-colors"
+                  className="w-full font-serif text-[15px] leading-relaxed text-ink-950 border border-ink-200 rounded p-3 resize-none hover:border-ink-300 focus-visible:border-accent focus-visible:outline-none transition-colors"
                   minRows={4}
                 />
               </div>
@@ -296,7 +296,7 @@ export function KitBuilder({
                   id="brief-what"
                   value={kit.company_brief.what_they_do}
                   onChange={(e) => setKit(updateCompanyBrief(kit, { what_they_do: e.target.value }))}
-                  className="w-full font-serif text-[15px] leading-relaxed text-ink-950 border border-ink-200 rounded p-3 resize-none hover:border-ink-300 focus-visible:border-ink-950 focus-visible:outline-none transition-colors"
+                  className="w-full font-serif text-[15px] leading-relaxed text-ink-950 border border-ink-200 rounded p-3 resize-none hover:border-ink-300 focus-visible:border-accent focus-visible:outline-none transition-colors"
                   minRows={4}
                 />
               </div>
@@ -429,7 +429,7 @@ function DaysEditor({ days, busy, onApply }: { days: number; busy: boolean; onAp
         max={90}
         value={value}
         onChange={(e) => setValue(Number(e.target.value))}
-        className="w-16 text-xs font-mono border border-ink-300 rounded-sm px-2 py-1 focus:outline-none focus:border-ink-950"
+        className="w-16 text-xs font-mono border border-ink-300 rounded-sm px-2 py-1 focus:outline-none focus:border-accent"
       />
       <div className="flex gap-1">
         {DAY_PRESETS.map((d) => (
@@ -439,8 +439,8 @@ function DaysEditor({ days, busy, onApply }: { days: number; busy: boolean; onAp
             onClick={() => setValue(d)}
             className={`text-xs font-mono px-1.5 py-0.5 rounded-sm border transition-colors ${
               value === d
-                ? "bg-ink-950 text-paper border-ink-950"
-                : "border-ink-300 text-ink-500 hover:border-ink-950 hover:text-ink-950"
+                ? "bg-accent text-accent-fg border-accent"
+                : "border-ink-300 text-ink-500 hover:border-ink-400 hover:text-ink-950"
             }`}
           >
             {d}d
@@ -451,7 +451,7 @@ function DaysEditor({ days, busy, onApply }: { days: number; busy: boolean; onAp
         <button
           type="submit"
           disabled={busy}
-          className="flex items-center gap-1 text-xs font-sans font-medium border border-ink-950 rounded-sm px-2 py-1 hover:bg-ink-950 hover:text-paper transition-colors disabled:opacity-50"
+          className="flex items-center gap-1 text-xs font-sans font-medium border border-accent text-accent rounded-sm px-2 py-1 hover:bg-accent hover:text-accent-fg transition-colors disabled:opacity-50"
         >
           {busy ? <Spinner className="w-3 h-3" /> : null}
           {busy ? "Applying…" : "Apply"}

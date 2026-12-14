@@ -27,7 +27,7 @@ export function StageSelect({
       aria-label="Application stage"
       onChange={(e) => onChange(e.target.value as Stage)}
       className={cn(
-        "bg-surface border border-ink-300 rounded font-sans text-ink-950 hover:border-ink-950 focus-visible:border-ink-950 focus-visible:outline-none disabled:opacity-50 cursor-pointer",
+        "bg-surface border border-ink-300 rounded font-sans text-ink-950 hover:border-ink-400 focus-visible:border-accent focus-visible:outline-none disabled:opacity-50 cursor-pointer",
         size === "sm" ? "text-xs px-1.5 py-1" : "text-sm px-2 py-1.5",
         className
       )}
@@ -47,8 +47,11 @@ export function StageBadge({ stage }: { stage: Stage }) {
     <span
       className={cn(
         "inline-flex items-center gap-1.5 text-xs font-sans font-medium px-2 py-0.5 rounded-sm border whitespace-nowrap",
-        stage === "offer" ? "bg-ink-950 text-paper border-ink-950" : "border-ink-300 text-ink-700",
-        (stage === "rejected" || stage === "withdrawn") && "border-dashed text-ink-500"
+        stage === "offer" && "bg-success-soft text-success border-success/30",
+        stage === "rejected" && "bg-danger-soft text-danger border-danger/30",
+        stage === "withdrawn" && "border-dashed border-ink-300 text-ink-500",
+        (stage === "interviewing" || stage === "screening") && "bg-accent-soft text-accent-ink border-accent/30",
+        (stage === "saved" || stage === "applied") && "border-ink-300 text-ink-700"
       )}
     >
       <span aria-hidden>{STAGE_GLYPH[stage]}</span>

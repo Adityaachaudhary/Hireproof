@@ -98,7 +98,7 @@ export function ReviewSession({ items, showKit = false, doneActions }: Props) {
     <div>
       <div className="flex items-center gap-3 mb-5">
         <div className="flex-1 h-1.5 bg-ink-100 rounded-full overflow-hidden">
-          <div className="h-full bg-ink-950 rounded-full transition-[width] duration-500" style={{ width: `${roundPct}%` }} />
+          <div className="h-full bg-accent rounded-full transition-[width] duration-500" style={{ width: `${roundPct}%` }} />
         </div>
         <span className="text-xs font-mono text-ink-500 tabular-nums w-16 text-right">
           {sessionDone ? queue.length : position + 1} / {queue.length}
@@ -137,7 +137,7 @@ export function ReviewSession({ items, showKit = false, doneActions }: Props) {
                   </p>
                 </Panel>
 
-                <Panel className="flip-face flip-back p-6 min-h-[260px] flex flex-col border-ink-950">
+                <Panel className="flip-face flip-back p-6 min-h-[260px] flex flex-col border-accent/40">
                   <div className="flex items-center gap-2 mb-3">
                     <IdTag id={current.card.id} />
                     <span className="text-[10px] font-sans font-semibold text-ink-400 uppercase tracking-widest">Answer</span>
@@ -168,7 +168,7 @@ export function ReviewSession({ items, showKit = false, doneActions }: Props) {
                         key={n}
                         type="button"
                         onClick={() => rate(n)}
-                        className="flex flex-col items-center gap-1 py-2.5 px-1 border border-ink-300 rounded bg-surface hover:border-ink-950 hover:bg-ink-100 active:scale-[0.97] transition-all"
+                        className="flex flex-col items-center gap-1 py-2.5 px-1 border border-ink-300 rounded bg-surface hover:border-ink-400 hover:bg-ink-100 active:scale-[0.97] transition-all"
                       >
                         <span className="font-mono text-sm font-medium text-ink-950">{n}</span>
                         <span className="text-[11px] font-sans text-ink-600 leading-tight text-center">{CONFIDENCE_LABELS[n]}</span>
@@ -246,7 +246,7 @@ function SessionSummary({
           <div key={n} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
             <span className="text-xs font-mono text-ink-600 tabular-nums">{count}</span>
             <div
-              className="w-full bg-ink-950 rounded-t-sm transition-[height] duration-700"
+              className="w-full bg-accent rounded-t-sm transition-[height] duration-700"
               style={{ height: `${(count / max) * 70}%`, minHeight: count ? 4 : 1, opacity: count ? 1 : 0.15 }}
             />
             <span className="text-[10px] font-sans text-ink-500 text-center leading-tight">{CONFIDENCE_LABELS[n]}</span>

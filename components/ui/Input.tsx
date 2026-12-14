@@ -2,7 +2,7 @@ import { forwardRef, type InputHTMLAttributes, type TextareaHTMLAttributes } fro
 import { cn } from "@/lib/utils/cn";
 
 const fieldBase =
-  "w-full bg-surface border border-ink-300 rounded px-3 py-2 text-sm font-sans text-ink-950 placeholder:text-ink-400 focus-visible:border-ink-950 focus-visible:outline-none transition-colors";
+  "w-full bg-surface border border-ink-200 rounded px-3 py-2 text-sm font-sans text-ink-950 placeholder:text-ink-400 hover:border-ink-300 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20 focus-visible:outline-none transition-[border-color,box-shadow]";
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
   ({ className, ...props }, ref) => (
@@ -29,7 +29,7 @@ export function Label({ children, htmlFor }: { children: React.ReactNode; htmlFo
 export function FieldError({ children }: { children?: string }) {
   if (!children) return null;
   return (
-    <p className="mt-1.5 text-sm font-sans text-ink-950 border-l-2 border-ink-950 pl-2">
+    <p role="alert" className="mt-1.5 text-sm font-sans text-danger bg-danger-soft border border-danger/25 rounded px-3 py-2">
       {children}
     </p>
   );

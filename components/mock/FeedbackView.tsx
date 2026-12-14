@@ -10,7 +10,7 @@ function ScoreCells({ score }: { score: number }) {
   return (
     <div className="flex gap-0.5" aria-label={`${score} out of 10`}>
       {Array.from({ length: 10 }, (_, i) => (
-        <span key={i} className={`w-3 h-3 rounded-[2px] ${i < score ? "bg-ink-950" : "bg-ink-100"}`} />
+        <span key={i} className={`w-3 h-3 rounded-[2px] ${i < score ? "bg-accent" : "bg-ink-100"}`} />
       ))}
     </div>
   );
@@ -45,7 +45,7 @@ export function FeedbackView({
   const m = f.metrics;
 
   return (
-    <Panel className={`p-5 space-y-5 ${nested ? "border-dashed" : "border-ink-950"}`}>
+    <Panel className={`p-5 space-y-5 ${nested ? "border-dashed" : "border-accent/40"}`}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="text-[10px] font-sans font-semibold text-ink-400 uppercase tracking-widest mb-1">
@@ -87,7 +87,7 @@ export function FeedbackView({
               <span
                 key={k}
                 className={`text-xs font-sans px-2 py-0.5 rounded-sm border ${
-                  f.star![k] ? "bg-ink-950 text-paper border-ink-950" : "border-dashed border-ink-400 text-ink-500"
+                  f.star![k] ? "bg-success-soft text-success border-success/30" : "border-dashed border-ink-400 text-ink-500"
                 }`}
               >
                 {f.star![k] ? "●" : "○"} {k[0]!.toUpperCase() + k.slice(1)}

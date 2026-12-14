@@ -100,7 +100,7 @@ export function ResumePicker({
               <li
                 key={r.id}
                 className={`flex items-center gap-3 border rounded px-3 py-2.5 transition-colors ${
-                  selected ? "border-ink-950 bg-paper" : "border-ink-200 hover:border-ink-300"
+                  selected ? "border-accent bg-accent-soft" : "border-ink-200 hover:border-ink-300"
                 }`}
               >
                 <button
@@ -112,11 +112,11 @@ export function ResumePicker({
                 >
                   <span
                     className={`w-4 h-4 shrink-0 rounded-full border flex items-center justify-center ${
-                      selected ? "border-ink-950" : "border-ink-300"
+                      selected ? "border-accent" : "border-ink-300"
                     }`}
                     aria-hidden
                   >
-                    {selected && <span className="w-2 h-2 rounded-full bg-ink-950" />}
+                    {selected && <span className="w-2 h-2 rounded-full bg-accent" />}
                   </span>
                   <span className="min-w-0">
                     <span className="block text-sm font-sans font-medium text-ink-950 truncate">{r.label}</span>
@@ -162,7 +162,7 @@ export function ResumePicker({
       {mode === "list" ? (
         <div className="flex flex-wrap items-center gap-2">
           <label
-            className={`inline-flex items-center gap-2 text-sm font-sans font-medium px-3 py-1.5 rounded border border-ink-300 bg-surface hover:border-ink-950 cursor-pointer transition-colors ${
+            className={`inline-flex items-center gap-2 text-sm font-sans font-medium px-3 py-1.5 rounded border border-ink-300 bg-surface hover:border-ink-400 cursor-pointer transition-colors ${
               uploading ? "opacity-50 pointer-events-none" : ""
             }`}
           >
@@ -188,7 +188,7 @@ export function ResumePicker({
             onChange={(e) => setPasteLabel(e.target.value)}
             placeholder="Label (e.g. Backend resume 2026)"
             aria-label="Resume label"
-            className="w-full bg-surface border border-ink-300 rounded px-3 py-2 text-sm font-sans focus-visible:border-ink-950 focus-visible:outline-none"
+            className="w-full bg-surface border border-ink-300 rounded px-3 py-2 text-sm font-sans focus-visible:border-accent focus-visible:outline-none"
           />
           <textarea
             value={pasteText}
@@ -196,7 +196,7 @@ export function ResumePicker({
             placeholder="Paste the full text of your resume…"
             aria-label="Resume text"
             rows={10}
-            className="w-full bg-surface border border-ink-300 rounded px-3 py-2 text-sm font-serif leading-relaxed focus-visible:border-ink-950 focus-visible:outline-none resize-y"
+            className="w-full bg-surface border border-ink-300 rounded px-3 py-2 text-sm font-serif leading-relaxed focus-visible:border-accent focus-visible:outline-none resize-y"
           />
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-mono text-ink-500">{pasteText.trim().length.toLocaleString()} chars</span>

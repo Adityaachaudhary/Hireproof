@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils/cn";
 
 export function Panel({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <div className={cn("bg-surface border border-ink-200 rounded", className)}>{children}</div>
+    <div className={cn("bg-surface border border-ink-200 rounded-lg shadow-card", className)}>{children}</div>
   );
 }
 
@@ -24,13 +24,13 @@ type Priority = "must" | "nice";
 export function PriorityTag({ priority }: { priority: Priority }) {
   if (priority === "must") {
     return (
-      <span className="inline-flex items-center gap-1 text-xs font-sans font-medium bg-ink-950 text-paper px-2 py-0.5 rounded-sm">
+      <span className="inline-flex items-center gap-1 text-xs font-sans font-medium bg-accent-soft text-accent-ink border border-accent/25 px-2 py-0.5 rounded-sm">
         must-have
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 text-xs font-sans font-medium border border-ink-400 text-ink-600 px-2 py-0.5 rounded-sm">
+    <span className="inline-flex items-center gap-1 text-xs font-sans font-medium border border-ink-300 text-ink-600 px-2 py-0.5 rounded-sm">
       nice-to-have
     </span>
   );
@@ -62,7 +62,7 @@ export function DifficultyDots({ difficulty }: { difficulty: 1 | 2 | 3 }) {
           key={n}
           className={cn(
             "w-1.5 h-1.5 rounded-full",
-            n <= difficulty ? "bg-ink-950" : "bg-ink-200"
+            n <= difficulty ? "bg-accent" : "bg-ink-200"
           )}
         />
       ))}
@@ -70,7 +70,7 @@ export function DifficultyDots({ difficulty }: { difficulty: 1 | 2 | 3 }) {
   );
 }
 
-/** Thin monochrome progress meter with a label and percentage. */
+/** Thin progress meter with a label and percentage. */
 export function Meter({ label, value, className }: { label?: string; value: number; className?: string }) {
   const pct = Math.max(0, Math.min(100, Math.round(value)));
   return (
@@ -84,7 +84,7 @@ export function Meter({ label, value, className }: { label?: string; value: numb
         aria-valuemax={100}
         aria-label={label}
       >
-        <div className="h-full bg-ink-950 rounded-full transition-[width] duration-500" style={{ width: `${pct}%` }} />
+        <div className="h-full bg-accent rounded-full transition-[width] duration-500" style={{ width: `${pct}%` }} />
       </div>
       <span className="text-[11px] font-mono text-ink-700 tabular-nums w-9 text-right shrink-0">{pct}%</span>
     </div>

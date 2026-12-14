@@ -21,7 +21,7 @@ export function TodayCard({
 
   const nothing = dueTotal === 0 && newTotal === 0;
   return (
-    <div className="bg-surface border border-ink-950 rounded p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="bg-surface border border-accent/30 border-l-4 border-l-accent rounded-lg shadow-card p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <p className="text-[10px] font-sans font-semibold text-ink-400 uppercase tracking-widest mb-0.5">Today</p>
         <p className="font-sans font-semibold text-ink-950">

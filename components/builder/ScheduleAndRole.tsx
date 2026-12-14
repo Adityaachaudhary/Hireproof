@@ -84,7 +84,7 @@ export function ScheduleView({ kit, kitId, todayDay = null }: { kit: Kit; kitId?
             <li key={day.day}>
               <Panel
                 className={`p-4 transition-colors ${
-                  isNext ? "border-ink-950" : ""
+                  isNext ? "border-accent/60 ring-1 ring-accent/20" : ""
                 } ${isDone ? "bg-paper" : ""}`}
               >
                 <div className="flex items-start gap-3">
@@ -95,7 +95,7 @@ export function ScheduleView({ kit, kitId, todayDay = null }: { kit: Kit; kitId?
                       aria-pressed={isDone}
                       aria-label={isDone ? `Mark day ${day.day} as not done` : `Mark day ${day.day} as done`}
                       className={`mt-0.5 w-5 h-5 shrink-0 rounded-sm border flex items-center justify-center text-[11px] transition-colors ${
-                        isDone ? "bg-ink-950 border-ink-950 text-paper" : "border-ink-300 hover:border-ink-950"
+                        isDone ? "bg-success border-success text-surface" : "border-ink-300 hover:border-accent"
                       }`}
                     >
                       {isDone ? "✓" : ""}
@@ -106,7 +106,7 @@ export function ScheduleView({ kit, kitId, todayDay = null }: { kit: Kit; kitId?
                       <p className={`font-sans font-medium text-sm ${isDone ? "text-ink-500" : "text-ink-950"}`}>
                         Day {day.day} · <span className="text-ink-600 font-normal">{day.focus}</span>
                         {isNext && (
-                          <span className="ml-2 text-[10px] font-sans font-semibold uppercase tracking-widest border border-ink-950 rounded-sm px-1.5 py-0.5 align-middle">
+                          <span className="ml-2 text-[10px] font-sans font-semibold uppercase tracking-widest bg-accent-soft text-accent-ink border border-accent/30 rounded-sm px-1.5 py-0.5 align-middle">
                             {todayDay !== null ? "Today" : "Up next"}
                           </span>
                         )}
@@ -186,9 +186,9 @@ export function RoleRequirementsView({ kit }: { kit: Kit }) {
       </Panel>
 
       {uncovered.size > 0 && (
-        <Panel className="p-3 mb-4 border-dashed border-ink-950 flex gap-2.5 items-start">
+        <Panel className="p-3 mb-4 bg-warning-soft border-warning/30 text-warning flex gap-2.5 items-start">
           <span aria-hidden className="font-mono text-sm">!</span>
-          <p className="text-sm font-sans text-ink-950">
+          <p className="text-sm font-sans">
             {uncovered.size} requirement{uncovered.size === 1 ? "" : "s"} still without a question — regenerate the
             relevant question category to close the gap.
           </p>
@@ -202,7 +202,7 @@ export function RoleRequirementsView({ kit }: { kit: Kit }) {
             <div
               key={r.id}
               className={`flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 p-3 border rounded bg-surface ${
-                uncovered.has(r.id) ? "border-ink-950 border-dashed" : "border-ink-200"
+                uncovered.has(r.id) ? "border-warning/50 border-dashed" : "border-ink-200"
               }`}
             >
               <div className="flex items-center gap-2 shrink-0">

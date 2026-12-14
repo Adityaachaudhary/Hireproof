@@ -133,7 +133,7 @@ function EmptyState() {
     <div className="relative border border-dashed border-ink-300 rounded bg-surface overflow-hidden">
       <div className="absolute inset-0 bg-dots opacity-50" />
       <div className="relative px-6 py-16 text-center max-w-md mx-auto">
-        <span className="inline-flex w-12 h-12 border-2 border-ink-950 rounded-sm items-center justify-center font-mono text-lg font-bold mb-5 bg-surface">
+        <span className="inline-flex w-12 h-12 bg-accent text-accent-fg rounded-lg items-center justify-center font-mono text-lg font-bold mb-5">
           /
         </span>
         <p className="font-sans text-lg font-semibold text-ink-950 mb-1">No kits yet</p>

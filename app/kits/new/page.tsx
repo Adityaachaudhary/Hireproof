@@ -254,8 +254,8 @@ export default function NewKitPage() {
                       onClick={() => setDays(d)}
                       className={`text-xs font-mono px-2 py-1 rounded-sm border transition-colors disabled:opacity-40 ${
                         days === d
-                          ? "bg-ink-950 text-paper border-ink-950"
-                          : "border-ink-300 text-ink-600 hover:border-ink-950 hover:text-ink-950"
+                          ? "bg-accent text-accent-fg border-accent"
+                          : "border-ink-300 text-ink-600 hover:border-ink-400 hover:text-ink-950"
                       }`}
                     >
                       {d}d
@@ -292,7 +292,7 @@ export default function NewKitPage() {
                   <code className="font-mono bg-ink-100 px-1 rounded-sm">{`{ "jd", "company_url", "days" }`}</code>{" "}
                   objects (max 20). The form above is disabled while a file is loaded.
                 </p>
-                <label className="flex items-center gap-3 border border-dashed border-ink-300 rounded px-4 py-3 cursor-pointer hover:border-ink-950 transition-colors">
+                <label className="flex items-center gap-3 border border-dashed border-ink-300 rounded px-4 py-3 cursor-pointer hover:border-ink-400 transition-colors">
                   <span className="text-xs font-sans font-medium border border-ink-300 rounded-sm px-2 py-1 bg-paper">
                     Choose file
                   </span>

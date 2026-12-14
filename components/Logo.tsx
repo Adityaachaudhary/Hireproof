@@ -3,7 +3,7 @@ import Link from "next/link";
 export function LogoMark({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`w-6 h-6 border-2 border-ink-950 rounded-sm flex items-center justify-center font-mono text-xs font-bold ${className}`}
+      className={`w-7 h-7 bg-accent text-accent-fg rounded-md flex items-center justify-center font-mono text-sm font-bold shrink-0 ${className}`}
     >
       /
     </span>

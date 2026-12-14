@@ -23,10 +23,11 @@ export function StatusPill({ status }: { status: Status }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 text-xs font-sans font-medium px-2 py-0.5 rounded-sm border whitespace-nowrap shrink-0",
-        status === "ready" && "bg-ink-950 text-paper border-ink-950",
-        status === "failed" && "border-ink-950 text-ink-950 border-dashed",
-        !isTerminal && "border-ink-300 text-ink-600"
+        "inline-flex items-center gap-1.5 text-xs font-sans font-medium px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0",
+        status === "ready" && "bg-success-soft text-success border-success/25",
+        status === "failed" && "bg-danger-soft text-danger border-danger/25",
+        status === "pending" && "bg-ink-100 text-ink-600 border-ink-200",
+        (status === "researching" || status === "generating") && "bg-accent-soft text-accent-ink border-accent/25"
       )}
     >
       <span aria-hidden className={cn(!isTerminal && "animate-pulse")}>{GLYPH[status]}</span>

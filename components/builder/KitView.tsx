@@ -153,7 +153,7 @@ function ProgressView({ row }: { row: KitRow }) {
         </div>
 
         <div className="h-1 bg-ink-100">
-          <div className="h-full bg-ink-950 transition-[width] duration-700 ease-out" style={{ width: `${pct}%` }} />
+          <div className="h-full bg-accent transition-[width] duration-700 ease-out" style={{ width: `${pct}%` }} />
         </div>
 
         <ol className="px-5 py-4 space-y-0.5">
@@ -170,9 +170,9 @@ function ProgressView({ row }: { row: KitRow }) {
                 <span
                   className={`w-5 h-5 shrink-0 rounded-full flex items-center justify-center text-[10px] border ${
                     done
-                      ? "bg-ink-950 border-ink-950 text-paper"
+                      ? "bg-accent border-accent text-accent-fg"
                       : active
-                      ? "border-ink-950 text-ink-950"
+                      ? "border-accent text-accent"
                       : "border-ink-200"
                   }`}
                   aria-hidden
@@ -254,7 +254,7 @@ function FailedView({ row }: { row: KitRow }) {
       <h1 className="font-sans text-2xl font-semibold tracking-tight text-ink-950 mb-4">
         {row.title ?? "Kit generation failed"}
       </h1>
-      <Panel className="p-6 border-ink-950 border-dashed">
+      <Panel className="p-6 border-danger/40">
         <div className="flex items-center gap-3 mb-3">
           <StatusPill status="failed" />
           <span className="text-sm font-mono text-ink-600">Generation stopped</span>

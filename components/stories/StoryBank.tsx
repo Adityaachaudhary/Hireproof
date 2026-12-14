@@ -139,7 +139,7 @@ export function StoryBank({ initialTheme }: { initialTheme?: Competency | null }
 
       {loadError && (
         <Panel className="p-4">
-          <p className="text-sm font-sans text-ink-950 border-l-2 border-ink-950 pl-2">{loadError}</p>
+          <p className="text-sm font-sans text-danger bg-danger-soft border border-danger/25 rounded px-3 py-2">{loadError}</p>
         </Panel>
       )}
 
@@ -396,7 +396,7 @@ function ResumeDrafts({ onAccept }: { onAccept: (draft: StoryDraft) => Promise<b
           <select
             value={resumeId ?? ""}
             onChange={(e) => setResumeId(e.target.value)}
-            className="bg-surface border border-ink-300 rounded px-3 py-2 text-sm font-sans text-ink-950 focus-visible:border-ink-950 focus-visible:outline-none"
+            className="bg-surface border border-ink-300 rounded px-3 py-2 text-sm font-sans text-ink-950 focus-visible:border-accent focus-visible:outline-none"
             aria-label="Resume to draft from"
           >
             {resumes.map((r) => (

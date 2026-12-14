@@ -1,39 +1,54 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Design system: "case file" — a study dossier, not a SaaS dashboard.
+ * Design system: calm, solid colours — no gradients.
  *
- * Color is strictly grayscale (achromatic). No accent hue anywhere,
- * including in status states — priority/status is conveyed by weight,
- * fill vs. outline, and icon glyphs, never by color. This is a hard
- * requirement from the brief, not a stylistic default.
+ * Every colour is a CSS variable (RGB triplet) defined in app/globals.css,
+ * with one set of values for light mode (:root) and one for dark mode
+ * (.dark, toggled by next-themes). Components only ever use these tokens,
+ * so the whole UI switches theme without per-component dark: classes.
  *
- * Two typefaces with distinct jobs: Space Grotesk (geometric, a little
- * technical) runs the interface chrome — nav, labels, buttons, headings.
- * IBM Plex Serif runs anything the user actually reads and studies from
- * — company brief text, question prompts/answer outlines, flashcard
- * faces — because this product's core interaction is reading, not
- * skimming a dashboard. IBM Plex Mono marks stable ids and durations
- * (r1, q3, 45 min) since those are functional/data labels, not prose.
+ * - ink-100 … ink-950: neutral scale (950 = strongest text). Inverts in dark mode.
+ * - paper: page background · surface: cards, panels, inputs.
+ * - accent: the one brand colour (deep teal) for primary actions, active
+ *   states, focus and progress.
+ * - success / warning / danger: muted status colours, always paired with
+ *   a glyph or label so meaning never depends on colour alone.
+ *
+ * Typefaces: Space Grotesk runs the interface chrome; IBM Plex Serif runs
+ * anything the user reads and studies from; IBM Plex Mono marks ids and data.
  */
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
+  darkMode: "class",
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         ink: {
-          950: "#0A0A0A",
-          800: "#1F1F1F",
-          700: "#333333",
-          600: "#4A4A4A",
-          500: "#666666",
-          400: "#8A8A8A",
-          300: "#B0B0AE",
-          200: "#D6D6D3",
-          100: "#EAEAE7",
+          950: v("ink-950"),
+          800: v("ink-800"),
+          700: v("ink-700"),
+          600: v("ink-600"),
+          500: v("ink-500"),
+          400: v("ink-400"),
+          300: v("ink-300"),
+          200: v("ink-200"),
+          100: v("ink-100"),
         },
-        paper: "#F6F6F4",
-        surface: "#FFFFFF",
+        paper: v("paper"),
+        surface: v("surface"),
+        accent: {
+          DEFAULT: v("accent"),
+          hover: v("accent-hover"),
+          fg: v("accent-fg"),
+          soft: v("accent-soft"),
+          ink: v("accent-ink"),
+        },
+        success: { DEFAULT: v("success"), soft: v("success-soft") },
+        warning: { DEFAULT: v("warning"), soft: v("warning-soft") },
+        danger: { DEFAULT: v("danger"), soft: v("danger-soft") },
       },
       fontFamily: {
         sans: ["var(--font-grotesk)", "system-ui", "sans-serif"],
@@ -41,11 +56,18 @@ const config: Config = {
         mono: ["var(--font-plex-mono)", "ui-monospace", "monospace"],
       },
       borderRadius: {
-        sm: "2px",
-        DEFAULT: "3px",
+        sm: "5px",
+        DEFAULT: "8px",
+        md: "10px",
+        lg: "12px",
+        xl: "16px",
+        "2xl": "20px",
       },
       boxShadow: {
         none: "none",
+        sm: "0 1px 2px 0 rgb(var(--shadow) / 0.06)",
+        card: "0 1px 2px 0 rgb(var(--shadow) / 0.05), 0 1px 3px 0 rgb(var(--shadow) / 0.05)",
+        pop: "0 10px 30px -12px rgb(var(--shadow) / 0.25), 0 4px 10px -6px rgb(var(--shadow) / 0.12)",
       },
     },
   },

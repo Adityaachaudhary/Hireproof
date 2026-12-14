@@ -94,7 +94,7 @@ export function FlashcardsPanel({
                 value={f.front}
                 onChange={(e) => onChange(updateFlashcard(kit, f.id, { front: e.target.value }))}
                 placeholder="Question or prompt…"
-                className="w-full font-serif text-sm leading-relaxed text-ink-950 border border-ink-200 rounded p-2.5 resize-none focus-visible:border-ink-950 focus-visible:outline-none"
+                className="w-full font-serif text-sm leading-relaxed text-ink-950 border border-ink-200 rounded p-2.5 resize-none focus-visible:border-accent focus-visible:outline-none"
                 minRows={2}
               />
             </div>
@@ -112,7 +112,7 @@ export function FlashcardsPanel({
                 value={f.back}
                 onChange={(e) => onChange(updateFlashcard(kit, f.id, { back: e.target.value }))}
                 placeholder="Answer…"
-                className="w-full font-serif text-sm leading-relaxed text-ink-600 border border-ink-200 rounded p-2.5 resize-none focus-visible:border-ink-950 focus-visible:outline-none"
+                className="w-full font-serif text-sm leading-relaxed text-ink-600 border border-ink-200 rounded p-2.5 resize-none focus-visible:border-accent focus-visible:outline-none"
                 minRows={2}
               />
             </div>
@@ -129,7 +129,7 @@ function ConfidenceBars({ value }: { value: number }) {
       {[1, 2, 3, 4, 5].map((n) => (
         <span
           key={n}
-          className={`w-[3px] rounded-[1px] ${n <= value ? "bg-ink-950" : "bg-ink-200"}`}
+          className={`w-[3px] rounded-[1px] ${n <= value ? "bg-accent" : "bg-ink-200"}`}
           style={{ height: `${40 + n * 12}%` }}
         />
       ))}

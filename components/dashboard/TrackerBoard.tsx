@@ -144,7 +144,7 @@ export function TrackerBoard({
                 }}
                 className={cn(
                   "rounded border bg-ink-100/60 p-2 flex flex-col min-h-[12rem] transition-colors",
-                  isOver ? "border-ink-950 border-dashed bg-ink-100" : "border-ink-200"
+                  isOver ? "border-accent border-dashed bg-accent-soft" : "border-ink-200"
                 )}
               >
                 <header className="flex items-center justify-between px-1.5 pt-1 pb-2">
@@ -244,7 +244,7 @@ function TrackerCard({
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
       className={cn(
-        "bg-surface border border-ink-200 rounded hover:border-ink-950 transition-colors",
+        "bg-surface border border-ink-200 rounded hover:border-ink-400 transition-colors",
         !open && "cursor-grab active:cursor-grabbing",
         dragging && "opacity-40"
       )}
@@ -318,7 +318,7 @@ function CardDetails({
           type="date"
           value={appliedOn}
           onChange={(e) => setAppliedOn(e.target.value)}
-          className="flex-1 bg-surface border border-ink-300 rounded px-2 py-1 text-xs font-mono text-ink-950 focus-visible:border-ink-950 focus-visible:outline-none"
+          className="flex-1 bg-surface border border-ink-300 rounded px-2 py-1 text-xs font-mono text-ink-950 focus-visible:border-accent focus-visible:outline-none"
         />
       </div>
       <div>
@@ -331,7 +331,7 @@ function CardDetails({
           onChange={(e) => setNotes(e.target.value)}
           placeholder="Recruiter name, salary range, next step…"
           minRows={3}
-          className="w-full text-xs font-serif text-ink-950 border border-ink-200 rounded p-2 resize-none hover:border-ink-300 focus-visible:border-ink-950 focus-visible:outline-none"
+          className="w-full text-xs font-serif text-ink-950 border border-ink-200 rounded p-2 resize-none hover:border-ink-300 focus-visible:border-accent focus-visible:outline-none"
         />
       </div>
       {app.history.length > 0 && <History history={app.history} />}
@@ -339,7 +339,7 @@ function CardDetails({
         type="button"
         disabled={!dirty || saving}
         onClick={() => onSave({ notes, applied_on: appliedOn || null })}
-        className="w-full text-xs font-sans font-medium bg-ink-950 text-paper rounded py-1.5 hover:bg-ink-800 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="w-full text-xs font-sans font-medium bg-accent text-accent-fg rounded py-1.5 hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed"
       >
         Save
       </button>

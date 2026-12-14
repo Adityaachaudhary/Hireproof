@@ -84,7 +84,7 @@ export function InterviewDateControl({
         max={today ? addDays(today, 365) : undefined}
         disabled={saving}
         onChange={(e) => save(e.target.value || null)}
-        className="text-xs font-mono border border-ink-300 rounded-sm px-2 py-1 bg-surface focus:outline-none focus:border-ink-950 disabled:opacity-50"
+        className="text-xs font-mono border border-ink-300 rounded-sm px-2 py-1 bg-surface focus:outline-none focus:border-accent disabled:opacity-50"
       />
       {saving && <Spinner className="w-3 h-3" />}
       {countdown && countdown.status !== "none" && (

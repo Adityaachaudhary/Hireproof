@@ -143,7 +143,7 @@ export function DashboardList({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by role or company…"
             aria-label="Search kits"
-            className="w-full bg-surface border border-ink-300 rounded pl-8 pr-3 py-2 text-sm font-sans text-ink-950 placeholder:text-ink-400 focus-visible:border-ink-950 focus-visible:outline-none"
+            className="w-full bg-surface border border-ink-300 rounded pl-8 pr-3 py-2 text-sm font-sans text-ink-950 placeholder:text-ink-400 focus-visible:border-accent focus-visible:outline-none"
           />
         </div>
         <div className="flex gap-1 p-1 bg-ink-100 rounded text-sm font-sans self-start">
@@ -171,7 +171,7 @@ export function DashboardList({
           {visible.map((kit, i) => (
             <li
               key={kit.id}
-              className="group relative bg-surface border border-ink-200 rounded hover:border-ink-950 transition-colors animate-fade-up"
+              className="group relative bg-surface border border-ink-200 rounded hover:border-ink-400 transition-colors animate-fade-up"
               style={{ animationDelay: `${Math.min(i, 8) * 30}ms` }}
             >
               <Link href={`/kits/${kit.id}`} className="block p-4 pr-12">
@@ -213,12 +213,12 @@ export function DashboardList({
               {/* Delete — outside the link so clicking it never navigates */}
               <div className="absolute top-3 right-3">
                 {confirmingId === kit.id ? (
-                  <div className="flex items-center gap-1 bg-surface border border-ink-950 rounded px-1 py-0.5 shadow-sm">
+                  <div className="flex items-center gap-1 bg-surface border border-danger/40 rounded px-1 py-0.5 shadow-pop">
                     <button
                       type="button"
                       onClick={() => handleDelete(kit.id)}
                       disabled={deletingId === kit.id}
-                      className="text-xs font-sans font-medium text-ink-950 px-1.5 py-0.5 hover:underline disabled:opacity-50"
+                      className="text-xs font-sans font-medium text-danger px-1.5 py-0.5 hover:underline disabled:opacity-50"
                     >
                       {deletingId === kit.id ? "Deleting…" : "Delete"}
                     </button>

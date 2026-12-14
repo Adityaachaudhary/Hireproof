@@ -266,7 +266,7 @@ function AnswerBox({
   return (
     <Panel className="p-5">
       {parent?.feedback.follow_up && (
-        <div className="mb-4 border-l-2 border-ink-950 pl-3">
+        <div className="mb-4 border-l-2 border-accent pl-3">
           <p className="text-[10px] font-sans font-semibold text-ink-400 uppercase tracking-widest mb-1">Follow-up</p>
           <p className="font-serif text-ink-950 leading-relaxed">{parent.feedback.follow_up}</p>
         </div>
@@ -293,7 +293,7 @@ function AnswerBox({
           setAnswer(e.target.value);
           if (startedAt === null && e.target.value) setStartedAt(Date.now());
         }}
-        className="w-full bg-surface border border-ink-300 rounded px-3 py-2 text-sm font-serif text-ink-950 placeholder:text-ink-400 focus-visible:border-ink-950 focus-visible:outline-none resize-none leading-relaxed"
+        className="w-full bg-surface border border-ink-300 rounded px-3 py-2 text-sm font-serif text-ink-950 placeholder:text-ink-400 focus-visible:border-accent focus-visible:outline-none resize-none leading-relaxed"
       />
       {speech.listening && speech.interim && (
         <p className="text-sm font-serif text-ink-400 italic mt-1">{speech.interim}…</p>
@@ -361,7 +361,7 @@ function History({
             className="flex-1 max-w-[28px] flex flex-col items-center justify-end h-full gap-1"
           >
             <div
-              className={`w-full rounded-t-sm ${a.id === activeId ? "bg-ink-950" : "bg-ink-300 hover:bg-ink-600"}`}
+              className={`w-full rounded-t-sm ${a.id === activeId ? "bg-accent" : "bg-ink-300 hover:bg-ink-600"}`}
               style={{ height: `${Math.max(6, a.score * 10)}%` }}
             />
             <span className="text-[10px] font-mono text-ink-500 tabular-nums">{a.score}</span>
@@ -397,12 +397,12 @@ function QuestionList({
                 onClick={() => onSelect(q.id)}
                 aria-current={q.id === selectedId}
                 className={`w-full text-left px-2 py-2 rounded flex items-start gap-2 ${
-                  q.id === selectedId ? "bg-ink-950 text-paper" : "hover:bg-ink-100 text-ink-800"
+                  q.id === selectedId ? "bg-accent-soft text-accent-ink font-medium" : "hover:bg-ink-100 text-ink-800"
                 }`}
               >
                 <span className={`font-mono text-xs mt-0.5 ${q.id === selectedId ? "text-ink-300" : "text-ink-400"}`}>{q.id}</span>
                 <span className="text-xs font-sans leading-snug flex-1 line-clamp-2">{q.prompt}</span>
-                <span className={`font-mono text-xs shrink-0 ${q.id === selectedId ? "text-paper" : "text-ink-500"}`}>
+                <span className={`font-mono text-xs shrink-0 ${q.id === selectedId ? "text-accent" : "text-ink-500"}`}>
                   {best === null ? "○" : `${best}/10`}
                 </span>
               </button>

@@ -13,16 +13,16 @@ const base =
   "inline-flex items-center justify-center gap-2 font-sans font-medium tracking-tight rounded transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none select-none whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink-950 text-paper border border-ink-950 hover:bg-ink-800 active:bg-ink-800",
-  secondary: "bg-surface text-ink-950 border border-ink-300 hover:border-ink-950 active:bg-ink-100",
-  ghost: "bg-transparent text-ink-700 border border-transparent hover:bg-ink-100 hover:text-ink-950 active:bg-ink-100",
-  danger: "bg-surface text-ink-950 border border-ink-950 hover:bg-ink-100 active:bg-ink-100",
+  primary: "bg-accent text-accent-fg border border-accent shadow-sm hover:bg-accent-hover hover:border-accent-hover",
+  secondary: "bg-surface text-ink-950 border border-ink-200 shadow-sm hover:bg-ink-100 hover:border-ink-300",
+  ghost: "bg-transparent text-ink-700 border border-transparent hover:bg-ink-100 hover:text-ink-950",
+  danger: "bg-surface text-danger border border-danger/40 hover:bg-danger-soft hover:border-danger/60",
 };
 
 const sizes: Record<Size, string> = {
   sm: "text-sm px-3 py-1.5",
   md: "text-sm px-4 py-2",
-  lg: "text-base px-5 py-2.5",
+  lg: "text-base px-5 py-3 rounded-md",
 };
 
 /** Button styling for non-button elements (e.g. a Next <Link> that should look like a button). */
@@ -37,7 +37,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = "Button";
 
-/** Small inline spinner — a rotating ring, monochrome. */
+/** Small inline spinner — a rotating ring in the current text colour. */
 export function Spinner({ className }: { className?: string }) {
   return (
     <span

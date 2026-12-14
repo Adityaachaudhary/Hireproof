@@ -10,9 +10,9 @@ import { ResumePicker } from "@/components/fit/ResumePicker";
 import { countByMatch, fingerprintRequirements } from "@/lib/gap/score";
 
 const MATCH_META: Record<FitMatch, { glyph: string; label: string; badge: string }> = {
-  strong: { glyph: "●", label: "Strong", badge: "bg-ink-950 text-paper border-ink-950" },
-  partial: { glyph: "◐", label: "Partial", badge: "bg-surface text-ink-950 border-ink-950" },
-  missing: { glyph: "○", label: "Missing", badge: "bg-surface text-ink-700 border-ink-400 border-dashed" },
+  strong: { glyph: "●", label: "Strong", badge: "bg-success-soft text-success border-success/30" },
+  partial: { glyph: "◐", label: "Partial", badge: "bg-warning-soft text-warning border-warning/30" },
+  missing: { glyph: "○", label: "Missing", badge: "bg-danger-soft text-danger border-danger/30 border-dashed" },
   unassessed: { glyph: "?", label: "Not assessed", badge: "bg-ink-100 text-ink-600 border-ink-200" },
 };
 
@@ -122,7 +122,7 @@ export function FitPanel({
               <Spinner className="w-3 h-3" /> Loading your resumes…
             </p>
           ) : loadError ? (
-            <p className="text-sm font-sans text-ink-950 border-l-2 border-ink-950 pl-2">{loadError}</p>
+            <p className="text-sm font-sans text-danger bg-danger-soft border border-danger/25 rounded px-3 py-2">{loadError}</p>
           ) : (
             <>
               <ResumePicker
@@ -244,12 +244,12 @@ function AnalysisView({
         </div>
 
         {isStale && (
-          <p className="mt-4 text-sm font-sans text-ink-950 border border-dashed border-ink-950 rounded px-3 py-2">
+          <p className="mt-4 text-sm font-sans text-warning bg-warning-soft border border-warning/30 rounded px-3 py-2">
             ! This kit&apos;s requirements changed since this analysis — re-run it for accurate results.
           </p>
         )}
         {analysis.ai_error && (
-          <p className="mt-4 text-sm font-sans text-ink-800 bg-ink-100 border-l-2 border-ink-950 px-3 py-2">
+          <p className="mt-4 text-sm font-sans text-ink-800 bg-ink-100 border-l-2 border-warning rounded-r px-3 py-2">
             {analysis.ai_error}
           </p>
         )}
@@ -259,7 +259,7 @@ function AnalysisView({
       {(mustGaps.length > 0 || analysis.talking_points.length > 0) && (
         <div className="grid md:grid-cols-2 gap-4">
           {mustGaps.length > 0 && (
-            <Panel className="p-5 border-ink-950">
+            <Panel className="p-5 border-danger/30">
               <p className="text-[10px] font-sans font-semibold text-ink-400 uppercase tracking-widest mb-3">
                 Must-have gaps · {mustGaps.length}
               </p>
